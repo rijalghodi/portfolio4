@@ -1,0 +1,16 @@
+{
+  "printWidth": 100,
+  "tabWidth": 2,
+  "ignorePatterns": ["public/**"],
+  "sortImports": {
+    "groups": [
+      ["side_effect", "side_effect_style"],
+      "builtin",
+      "external",
+      "internal",
+      ["parent", "sibling", "index"],
+      "style",
+      "unknown"
+    ]
+  }
+}

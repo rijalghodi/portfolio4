@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { PortableTextBlock } from "next-sanity";
+import Image from "next/image";
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn, dateToMMYYYY } from "@/lib/utils";

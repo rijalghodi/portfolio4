@@ -1,7 +1,9 @@
 "use client";
 import { IconArrowRight } from "@tabler/icons-react";
+import { motion } from "motion/react";
 import Link from "next/link";
 
+import { reveal } from "@/components/ui/reveal";
 import { IArticle } from "@/types/article";
 
 import { ArticleItem } from "../elements/article-item";
@@ -11,22 +13,17 @@ export function ArticleSection({ articles }: { articles: IArticle[] }) {
   return (
     <section className="z-0 py-24" id="articles">
       <div className="max-w-screen-lg w-full mx-auto space-y-8">
-        <div data-aos="fade-up">
+        <motion.div {...reveal()}>
           <StarHeading
             title="Blog Articles"
             description="In a mean time, I write articles about my experiences and learnings."
             className="mb-8"
           />
-        </div>
+        </motion.div>
 
         <ul>
           {articles?.map((article, i) => (
-            <li
-              key={i}
-              className="border-b border-border"
-              data-aos="fade-up"
-              data-aos-delay={`${i * 50}`}
-            >
+            <motion.li {...reveal(i * 50)} key={i} className="border-b border-border">
               <ArticleItem
                 title={article.title}
                 url={`/articles/${article.slug}`}
@@ -36,16 +33,16 @@ export function ArticleSection({ articles }: { articles: IArticle[] }) {
                 coverImageAlt={article.cover_image_alt}
                 titleTag="h3"
               />
-            </li>
+            </motion.li>
           ))}
         </ul>
-        <div data-aos="fade-up" className="flex justify-center mt-8">
+        <motion.div {...reveal()} className="flex justify-center mt-8">
           <Button variant="outline" radius="full" asChild>
             <Link href="/articles">
               All Articles <IconArrowRight />
             </Link>
           </Button>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

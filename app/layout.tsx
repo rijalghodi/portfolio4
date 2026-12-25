@@ -1,4 +1,3 @@
-import "aos/dist/aos.css";
 import "./globals.css";
 
 import { GoogleAnalytics } from "@next/third-parties/google";
@@ -8,7 +7,6 @@ import localFont from "next/font/local";
 
 import { ContactFormProvider } from "@/components/elements/contact-form-context";
 import { Toaster } from "@/components/ui/sonner";
-import { AOSInit } from "@/contexts/aos-init";
 import { ReactQueryProvider } from "@/contexts/react-query-context";
 import { ThemeProvider } from "@/contexts/theme-context";
 import { metadata as brandMetadata } from "@/lib/brand";
@@ -40,9 +38,7 @@ export default function RootLayout({
       <body className={`${inter.className} ${inter.variable} ${mono.variable} antialiased dark`}>
         <ThemeProvider>
           <ReactQueryProvider>
-            <AOSInit>
-              <ContactFormProvider>{children}</ContactFormProvider>
-            </AOSInit>
+            <ContactFormProvider>{children}</ContactFormProvider>
             <Toaster />
           </ReactQueryProvider>
         </ThemeProvider>

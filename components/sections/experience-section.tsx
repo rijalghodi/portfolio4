@@ -1,7 +1,9 @@
 "use client";
 
 import { Building, MapPin } from "lucide-react";
+import { motion } from "motion/react";
 
+import { reveal } from "@/components/ui/reveal";
 import { dateToMMYYYY } from "@/lib/utils";
 
 import { ExperienceView } from "../elements/experience-card";
@@ -18,12 +20,12 @@ export function ExperienceSection({ experiences }: Props) {
     <section className="z-0 py-24" id="experiences">
       <div className="max-w-screen-lg w-full mx-auto space-y-8">
         <div className="space-y-6">
-          <div data-aos="fade-up">
+          <motion.div {...reveal()}>
             <StarHeading
               title="My Work Experience"
               description="Experiences that I've had throughout my career."
             />
-          </div>
+          </motion.div>
           <ExperienceTimeline experiences={experiences} />
         </div>
       </div>
@@ -35,16 +37,16 @@ export function ExperienceTimeline({ experiences }: Props) {
   return (
     <Timeline>
       {experiences.map((ex, i) => (
-        <Timeline.Item key={i} data-aos="fade-up" data-aos-delay={i * 100}>
+        <Timeline.Item key={i}>
           <Timeline.Heading className="flex flex-col gap-3">
-            <div className="flex flex-col gap-2" data-aos="fade-up">
+            <motion.div {...reveal()} className="flex flex-col gap-2">
               <time className="text-sm font-light">
                 {dateToMMYYYY(ex.startDate)} -{" "}
                 {ex.stillWorking ? "Now" : ex.endDate ? dateToMMYYYY(ex.endDate) : "Present"}
               </time>
               <h3 className="text-xl md:text-2xl font-medium text-primary">{ex.position}</h3>
-            </div>
-            <div className="flex flex-col gap-2" data-aos="fade-up">
+            </motion.div>
+            <motion.div {...reveal()} className="flex flex-col gap-2">
               {ex.company && (
                 <p className="text-sm flex items-center gap-2">
                   <Building className="w-4 h-4" />
@@ -57,18 +59,18 @@ export function ExperienceTimeline({ experiences }: Props) {
                   {ex.location}
                 </p>
               )}
-            </div>
+            </motion.div>
           </Timeline.Heading>
           <Timeline.Content>
             {ex.shortDesc && (
-              <p data-aos="fade-up" className="mb-4 text-base sm:text-lg">
+              <motion.p {...reveal()} className="mb-4 text-base sm:text-lg">
                 {ex.shortDesc}
-              </p>
+              </motion.p>
             )}
             {ex.description && (
-              <div data-aos="fade-up" className="sm:block hidden">
+              <motion.div {...reveal()} className="sm:block hidden">
                 <PortableTextRenderer value={ex.description} />
-              </div>
+              </motion.div>
             )}
           </Timeline.Content>
         </Timeline.Item>
@@ -85,13 +87,13 @@ export function ExperienceTimeline({ experiences }: Props) {
 //           {experiences.map((ex, i) => (
 //             <Timeline.Item key={i}>
 //               <Timeline.Head>
-//                 <p className="text-sm" data-aos="fade-up">
+//                 <motion.p {...reveal()} className="text-sm">
 //                   {dateToMMYYYY(ex.startDate)} -{" "}
 //                   {ex.stillWorking ? "Now" : ex.endDate ? dateToMMYYYY(ex.endDate) : "Present"}
-//                 </p>
+//                 </motion.p>
 //               </Timeline.Head>
 //               <Timeline.Body>
-//                 <div className="mb-3" data-aos="fade-up" data-aos-delay="50">
+//                 <motion.div {...reveal(50)} className="mb-3">
 //                   <h3 className="font-normal text-xl sm:text-2xl mb-2">{ex.position}</h3>
 //                   {ex.companyLink ? (
 //                     <Link
@@ -105,11 +107,11 @@ export function ExperienceTimeline({ experiences }: Props) {
 //                   ) : (
 //                     <p className="text-primary">{ex.company}</p>
 //                   )}
-//                 </div>
+//                 </motion.div>
 //                 {ex.shortDesc && (
-//                   <p data-aos="fade-up" data-aos-delay="100">
+//                   <motion.p {...reveal(100)}>
 //                     {ex.shortDesc}
-//                   </p>
+//                   </motion.p>
 //                 )}
 //               </Timeline.Body>
 //             </Timeline.Item>

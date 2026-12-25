@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ExperienceTimeline } from "@/components/sections/experience-section";
 import { Button } from "@/components/ui/button";
 import { PortableTextRenderer } from "@/components/ui/portable-text-renderer/portable-text-renderer";
+import { Reveal } from "@/components/ui/reveal";
 import { getExpereinces, getLatestPinnedAbout } from "@/lib/sanity/sanity-utils";
 
 // export const revalidate = 7 * 24 * 60 * 60; // a week
@@ -20,12 +21,11 @@ export default async function About() {
       <article className="z-0 bg-background pt-8 pb-16 max-w-screen-lg mx-auto">
         <section className="w-full mx-auto flex flex-col gap-8">
           <header>
-            <h1 data-aos="fade-up" className="text-4xl font-medium mb-4 text-center sm:text-left">
+            <Reveal as="h1" className="text-4xl font-medium mb-4 text-center sm:text-left">
               About Me
-            </h1>
-            <div
-              data-aos="fade-up"
-              data-aos-delay="50"
+            </Reveal>
+            <Reveal
+              delay={50}
               className="w-full flex items-center justify-center flex-col sm:flex-row sm:justify-between gap-4 flex-wrap"
             >
               {about?.date && (
@@ -38,9 +38,9 @@ export default async function About() {
                   })}
                 </p>
               )}
-            </div>
+            </Reveal>
           </header>
-          <div data-aos="fade-up" data-aos-delay="100">
+          <Reveal delay={100}>
             {about.cv.url && (
               <Button radius="full" asChild>
                 <Link
@@ -53,10 +53,10 @@ export default async function About() {
                 </Link>
               </Button>
             )}
-          </div>
-          <section data-aos="fade-up" data-aos-delay="100">
+          </Reveal>
+          <Reveal as="section" delay={100}>
             <PortableTextRenderer value={about?.content} />
-          </section>
+          </Reveal>
         </section>
         <section className="flex flex-col gap-0">
           <h2 className="text-[1.75rem] font-medium leading-snug mb-6 mt-10">My Work Experience</h2>

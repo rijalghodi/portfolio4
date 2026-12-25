@@ -1,6 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import { motion } from "motion/react";
 import { useState } from "react";
 
 import { ArticleItem } from "@/components/elements/article-item";
@@ -12,6 +13,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
+import { reveal } from "@/components/ui/reveal";
 import { getArticles } from "@/lib/sanity/sanity-utils";
 import { IArticle } from "@/types/article";
 
@@ -51,14 +53,14 @@ export default function Articles() {
       <section className="z-0 bg-background pt-8 pb-16">
         <div className="max-w-screen-lg w-full mx-auto">
           <div className="mb-8">
-            <h1 data-aos="fade-up" className="text-4xl font-medium mb-4">
+            <motion.h1 {...reveal()} className="text-4xl font-medium mb-4">
               Articles
-            </h1>
-            <p data-aos="fade-up" data-aos-delay="50" className="text-base sm:text-lg">
+            </motion.h1>
+            <motion.p {...reveal(50)} className="text-base sm:text-lg">
               Articles on software development, artificial intelligence, and self-improvement.
-            </p>
+            </motion.p>
           </div>
-          <div data-aos="fade-up" data-aos-delay="100">
+          <motion.div {...reveal(100)}>
             {isLoading ? (
               <ul className="flex w-full flex-col">
                 {Array.from({ length: 3 }).map((_, i) => (
@@ -74,7 +76,7 @@ export default function Articles() {
             ) : (
               <ul>
                 {articles?.map((article, i) => (
-                  <li key={i} className="border-b border-border" data-aos="fade-up">
+                  <motion.li {...reveal()} key={i} className="border-b border-border">
                     <ArticleItem
                       title={article.title}
                       description={article.description}
@@ -84,7 +86,7 @@ export default function Articles() {
                       coverImageAlt={article.cover_image_alt}
                       titleTag="h2"
                     />
-                  </li>
+                  </motion.li>
                 ))}
               </ul>
             )}
@@ -114,7 +116,7 @@ export default function Articles() {
                 </PaginationItem>
               </PaginationContent>
             </Pagination>
-          </div>
+          </motion.div>
         </div>
       </section>
     </>

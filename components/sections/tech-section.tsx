@@ -1,6 +1,9 @@
 "use client";
 
+import { motion } from "motion/react";
 import Image from "next/image";
+
+import { reveal } from "@/components/ui/reveal";
 
 import { StarHeading } from "./star-heading";
 
@@ -70,22 +73,17 @@ export function TechSection() {
   return (
     <section className="z-0 py-24" id="tech">
       <div className="max-w-screen-lg w-full mx-auto">
-        <div data-aos="fade-up">
+        <motion.div {...reveal()}>
           <StarHeading
             description="Extended hands that I've used to build my projects."
             title="My Tech Stacks"
             className="mb-12"
           />
-        </div>
+        </motion.div>
 
         <div className="flex flex-col gap-16">
           {techStacks.map(({ id, title, items }, index) => (
-            <section
-              key={id}
-              aria-labelledby={`${id}-heading`}
-              data-aos="fade-up"
-              data-aos-delay={`${100 * index}`}
-            >
+            <motion.section {...reveal(100 * index)} key={id} aria-labelledby={`${id}-heading`}>
               <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
                 <h3 id={`${id}-heading`} className="text-3xl col-span-1">
                   {title}
@@ -115,7 +113,7 @@ export function TechSection() {
                   ))}
                 </ul>
               </div>
-            </section>
+            </motion.section>
           ))}
         </div>
       </div>

@@ -1,9 +1,11 @@
 "use client";
 
 import { IconArrowRight } from "@tabler/icons-react";
+import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 
+import { reveal } from "@/components/ui/reveal";
 import { cn } from "@/lib/utils";
 import { ITechnology } from "@/types/technology";
 
@@ -45,11 +47,11 @@ export function ProjectCard({
   return (
     <Wrapper>
       {/* Image background */}
-      <div
+      <motion.div
+        {...reveal()}
         className={cn(
           "min-h-72 w-full rounded-2xl border overflow-hidden relative px-6 py-6 flex flex-col justify-end bg-background/50 hover:bg-muted/50 dark:bg-muted/50 dark:hover:bg-silent/50 backdrop-blur-md",
         )}
-        data-aos="fade-up"
         // style={{
         //   backgroundImage: coverImageUrl ? `url(${coverImageUrl})` : 'none',
         // }}
@@ -101,7 +103,7 @@ export function ProjectCard({
             </div>
           )}
         </div>
-      </div>
+      </motion.div>
     </Wrapper>
   );
 }

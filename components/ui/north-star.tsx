@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import React, { RefObject, useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -51,7 +51,7 @@ export const NorthStarBackground: React.FC<StarBackgroundProps> = ({
     y: 0,
     active: false,
   });
-  const canvasRef: RefObject<HTMLCanvasElement> = useRef<HTMLCanvasElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
   // Generate initial stars
   const generateStars = useCallback(

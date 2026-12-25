@@ -8,6 +8,7 @@ import { ProjectPreviewCarousel } from "@/components/elements/project-preview-ca
 import { badgeVariants } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { PortableTextRenderer } from "@/components/ui/portable-text-renderer/portable-text-renderer";
+import { Reveal } from "@/components/ui/reveal";
 import { BRAND, metadata as brandMetadata } from "@/lib/brand";
 import { getProjectBySlug } from "@/lib/sanity/sanity-utils";
 
@@ -76,7 +77,7 @@ export default async function ProjectPage({ params }: ProjectProps) {
         <article className="relative max-w-screen-lg w-full mx-auto pt-4 pb-12 flex flex-col gap-9">
           <header className="flex flex-col gap-5">
             {project?.icon_url && (
-              <figure data-aos="fade-up">
+              <Reveal as="figure">
                 <Image
                   src={project?.icon_url}
                   alt="Icon"
@@ -84,17 +85,16 @@ export default async function ProjectPage({ params }: ProjectProps) {
                   height={50}
                   className="rounded-md h-10 w-auto overflow-clip object-fill"
                 />
-              </figure>
+              </Reveal>
             )}
-            <h1 data-aos="fade-up" className="text-3xl sm:text-4xl font-medium leading-tight">
+            <Reveal as="h1" className="text-3xl sm:text-4xl font-medium leading-tight">
               {project?.name}
-            </h1>
-            <p data-aos="fade-up" data-aos-delay="50" className="sm:text-lg">
+            </Reveal>
+            <Reveal as="p" delay={50} className="sm:text-lg">
               {project?.description}
-            </p>
-            <div
-              data-aos="fade-up"
-              data-aos-delay="100"
+            </Reveal>
+            <Reveal
+              delay={100}
               className="flex justify-between flex-wrap-reverse gap-5 items-center"
             >
               {project?.technologies && project?.technologies.length > 0 && (
@@ -120,15 +120,11 @@ export default async function ProjectPage({ params }: ProjectProps) {
               {project?.role && (
                 <div className="text-sm font-semibold font-mono uppercase">{project.role}</div>
               )}
-            </div>
+            </Reveal>
           </header>
           {/* Gallery */}
           {project?.previews && (
-            <div
-              data-aos="fade-up"
-              data-aos-delay="150"
-              className="flex items-center w-full justify-center"
-            >
+            <Reveal delay={150} className="flex items-center w-full justify-center">
               <ProjectPreviewCarousel
                 previews={project.previews
                   .filter(({ image_url }) => image_url)
@@ -137,13 +133,9 @@ export default async function ProjectPage({ params }: ProjectProps) {
                     imageUrl: v.image_url,
                   }))}
               />
-            </div>
+            </Reveal>
           )}
-          <div
-            data-aos="fade-up"
-            data-aos-delay="150"
-            className="flex gap-2 items-center justify-center w-full"
-          >
+          <Reveal delay={150} className="flex gap-2 items-center justify-center w-full">
             {project?.demo_link && (
               <Button asChild variant="default" className="rounded-full">
                 <Link href={project?.demo_link} target="_blank">
@@ -160,10 +152,10 @@ export default async function ProjectPage({ params }: ProjectProps) {
                 </Link>
               </Button>
             )}
-          </div>
-          <div data-aos="fade-up" data-aos-delay="200" className="article max-w-screen-md">
+          </Reveal>
+          <Reveal delay={200} className="article max-w-screen-md">
             <PortableTextRenderer value={project?.content} />
-          </div>
+          </Reveal>
         </article>
       </div>
     </>

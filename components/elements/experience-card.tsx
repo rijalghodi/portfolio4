@@ -1,8 +1,16 @@
+"use client";
+
 import { PortableTextBlock } from "next-sanity";
 import Image from "next/image";
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn, dateToMMYYYY } from "@/lib/utils";
+
+const MotionCard = motion.create(Card);
+
+import { motion } from "motion/react";
+
+import { reveal } from "@/components/ui/reveal";
 
 import AccessibleDiv from "../ui/accessible-div";
 import { PortableTextRenderer } from "../ui/portable-text-renderer/portable-text-renderer";
@@ -28,7 +36,7 @@ type ExperienceCardProps = ExperienceView & {
 
 export function ExperienceCard(props: ExperienceCardProps) {
   return (
-    <Card className={cn("w-full", props.className)} data-aos="fade-up">
+    <MotionCard className={cn("w-full", props.className)} {...reveal()}>
       <CardHeader>
         <CardTitle className="flex flex-col gap-3">
           {props.iconUrl && (
@@ -61,6 +69,6 @@ export function ExperienceCard(props: ExperienceCardProps) {
         {props.shortDesc && <p>{props.shortDesc}</p>}
         {props.description && <PortableTextRenderer value={props.description} />}
       </CardContent>
-    </Card>
+    </MotionCard>
   );
 }

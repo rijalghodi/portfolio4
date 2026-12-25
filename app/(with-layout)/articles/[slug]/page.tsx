@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
 import { PortableTextRenderer } from "@/components/ui/portable-text-renderer/portable-text-renderer";
+import { Reveal } from "@/components/ui/reveal";
 import { BRAND, metadata as brandMetadata } from "@/lib/brand";
 import { getArticleBySlug } from "@/lib/sanity/sanity-utils";
 
@@ -72,26 +73,19 @@ export default async function ArticlePage({ params }: ArticleProps) {
         </Button>
         <article className="w-full mx-auto pt-4 sm:pt-10 pb-12  flex flex-col gap-9">
           <header className="flex flex-col gap-4 sm:gap-5 items-center">
-            <h1
-              data-aos="fade-up"
-              className="text-3xl sm:text-4xl font-medium leading-tight md:text-left"
-            >
+            <Reveal as="h1" className="text-3xl sm:text-4xl font-medium leading-tight md:text-left">
               {article?.title}
-            </h1>
-            <p data-aos="fade-up" data-aos-delay="50" className="sm:text-xl md:text-left">
+            </Reveal>
+            <Reveal as="p" delay={50} className="sm:text-xl md:text-left">
               {article?.description}
-            </p>
-            <p
-              data-aos="fade-up"
-              data-aos-delay="50"
-              className="uppercase text-sm md:text-left font-mono"
-            >
+            </Reveal>
+            <Reveal as="p" delay={50} className="uppercase text-sm md:text-left font-mono">
               {new Date(article?.date ?? article?._createdAt).toLocaleDateString("en", {
                 day: "2-digit",
                 month: "short",
                 year: "numeric",
               })}
-            </p>
+            </Reveal>
             {article?.cover_image_url && (
               <figure className="relative max-w-2xl w-full aspect-[3/2] sm:aspect-video">
                 <Image
@@ -103,9 +97,10 @@ export default async function ArticlePage({ params }: ArticleProps) {
               </figure>
             )}
           </header>
-          <div
-            // data-aos="fade-up"
-            // data-aos-delay="100"
+          <Reveal
+            delay={100}
+            //
+            //
             className="flex flex-col gap-9"
           >
             <PortableTextRenderer
@@ -113,7 +108,7 @@ export default async function ArticlePage({ params }: ArticleProps) {
               withTableOfContents={article.toc}
               tags={article?.tags}
             />
-          </div>
+          </Reveal>
 
           {/* <div className="mb-8 rounded-2xl border bg-muted/30 fixed left-4 top-1/2 -translate-y-1/2">
             <div className="px-4 pb-2 pt-4">

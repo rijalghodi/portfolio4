@@ -1,7 +1,7 @@
 "use client";
 
-import { IconCheck, IconCopy } from "@tabler/icons-react";
 import confetti from "canvas-confetti";
+import { Check, Copy } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { Button, ButtonProps } from "@/components/ui/button"; // Adjust import as needed
@@ -56,12 +56,12 @@ export function CopyButton({
     >
       {copied ? (
         <>
-          <IconCheck className="w-4 h-4 text-primary" />
+          <Check className="w-4 h-4 text-primary" />
           {labelCopied}
         </>
       ) : (
         <>
-          <IconCopy className="w-4 h-4" />
+          <Copy className="w-4 h-4" />
           {labelDefault}
         </>
       )}

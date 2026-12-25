@@ -1,6 +1,6 @@
 "use client";
 
-import { IconArrowRight } from "@tabler/icons-react";
+import { ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
@@ -76,7 +76,7 @@ export function ProjectCard({
               >
                 {name}
               </AccessibleDiv>
-              <IconArrowRight
+              <ArrowRight
                 size={24}
                 className="opacity-0 text-primary group-hover:opacity-100 transition-transform ease-in duration-300 group-hover:translate-x-2"
               />

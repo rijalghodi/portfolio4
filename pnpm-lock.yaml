@@ -47,9 +47,6 @@ importers:
       '@t3-oss/env-nextjs':
         specifier: ^0.11.1
         version: 0.11.1(typescript@5.9.3)(zod@3.25.76)
-      '@tabler/icons-react':
-        specifier: ^3.22.0
-        version: 3.35.0(react@19.3.1)
       '@tanstack/react-query':
         specifier: ^5.61.0
         version: 5.90.11(react@19.3.1)
@@ -3172,14 +3169,6 @@ packages:
     peerDependenciesMeta:
       typescript:
         optional: true
-
-  '@tabler/icons-react@3.35.0':
-    resolution: {integrity: sha512-XG7t2DYf3DyHT5jxFNp5xyLVbL4hMJYJhiSdHADzAjLRYfL7AnjlRfiHDHeXxkb2N103rEIvTsBRazxXtAUz2g==}
-    peerDependencies:
-      react: '>= 16'
-
-  '@tabler/icons@3.35.0':
-    resolution: {integrity: sha512-yYXe+gJ56xlZFiXwV9zVoe3FWCGuZ/D7/G4ZIlDtGxSx5CGQK110wrnT29gUj52kEZoxqF7oURTk97GQxELOFQ==}
 
   '@tanstack/query-core@5.90.11':
     resolution: {integrity: sha512-f9z/nXhCgWDF4lHqgIE30jxLe4sYv15QodfdPDKYAk7nAEjNcndy4dHz3ezhdUaR23BpWa4I2EH4/DZ0//Uf8A==}
@@ -10385,13 +10374,6 @@ snapshots:
       zod: 3.25.76
     optionalDependencies:
       typescript: 5.9.3
-
-  '@tabler/icons-react@3.35.0(react@19.3.1)':
-    dependencies:
-      '@tabler/icons': 3.35.0
-      react: 19.3.1
-
-  '@tabler/icons@3.35.0': {}
 
   '@tanstack/query-core@5.90.11': {}
 

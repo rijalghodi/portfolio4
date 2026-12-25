@@ -1,5 +1,6 @@
 "use client";
-import { IconArrowRight } from "@tabler/icons-react";
+
+import { ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
 
@@ -31,7 +32,7 @@ export function ProjectSection({ projects }: { projects: ProjectGlimps[] }) {
         <motion.div {...reveal(400)} className="flex justify-center mt-8">
           <Button variant="outline" radius="full" asChild>
             <Link href="/projects">
-              All Projects <IconArrowRight />
+              All Projects <ArrowRight />
             </Link>
           </Button>
         </motion.div>

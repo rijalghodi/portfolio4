@@ -1,6 +1,6 @@
 "use client";
 
-import { IconDownload } from "@tabler/icons-react";
+import { Download } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -45,7 +45,7 @@ export function AboutSection({ cvUrl }: { cvUrl?: string }) {
                         download="Rijal_Ghodi_Resume.pdf"
                         title="Download Resume"
                       >
-                        <IconDownload />
+                        <Download />
                         Download CV
                       </Link>
                     </Button>

@@ -1,8 +1,8 @@
 "use client";
 
-import { IconLoader, IconRefresh } from "@tabler/icons-react";
 import { useMutation } from "@tanstack/react-query";
 import Cookies from "js-cookie";
+import { LoaderCircle, RefreshCw } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -58,7 +58,7 @@ export function RevalidateAffix({ path }: Props) {
   return (
     <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
       <Button onClick={() => revalidate()} radius="full" disabled={isPending}>
-        {isPending ? <IconLoader className="animate-spin" /> : <IconRefresh />}
+        {isPending ? <LoaderCircle className="animate-spin" /> : <RefreshCw />}
         Revalidate
       </Button>
     </div>

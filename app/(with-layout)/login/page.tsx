@@ -1,7 +1,7 @@
 "use client";
 
-import { IconLoader, IconLogin } from "@tabler/icons-react";
 import { useMutation } from "@tanstack/react-query";
+import { LoaderCircle, LogIn } from "lucide-react";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 import { toast } from "sonner";
@@ -73,7 +73,7 @@ export default function LoginPage() {
           onChange={(e) => setPassword(e.currentTarget.value)}
         />
         <Button type="submit" disabled={isPending}>
-          {isPending ? <IconLoader className="animate-spin" /> : <IconLogin />} Login
+          {isPending ? <LoaderCircle className="animate-spin" /> : <LogIn />} Login
         </Button>
       </form>
     </div>

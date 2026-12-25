@@ -1,4 +1,4 @@
-import { IconArrowLeft } from "@tabler/icons-react";
+import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -67,7 +67,7 @@ export default async function ArticlePage({ params }: ArticleProps) {
       <div className="relative max-w-screen-md mx-auto pt-2">
         <Button variant="ghost" size="default" radius="full" asChild>
           <Link href="/articles">
-            <IconArrowLeft />
+            <ArrowLeft />
             Back to Articles
           </Link>
         </Button>

@@ -1,4 +1,4 @@
-import { IconDownload } from "@tabler/icons-react";
+import { Download } from "lucide-react";
 import Link from "next/link";
 
 import { ExperienceTimeline } from "@/components/sections/experience-section";
@@ -48,7 +48,7 @@ export default async function About() {
                   download="Rijal_Ghodi_Resume.pdf"
                   title="Download Resume"
                 >
-                  <IconDownload />
+                  <Download />
                   Download CV
                 </Link>
               </Button>

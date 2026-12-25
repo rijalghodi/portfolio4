@@ -1,6 +1,6 @@
 "use client";
 
-import { IconLoader } from "@tabler/icons-react";
+import { LoaderCircle } from "lucide-react";
 
 import { useTheme } from "@/contexts/theme-context";
 import { cn } from "@/lib/utils";
@@ -18,7 +18,7 @@ export function LoadingPage() {
         )}
       />
       <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2">
-        <IconLoader size={28} className="animate-spin text-primary" />
+        <LoaderCircle size={28} className="animate-spin text-primary" />
       </div>
     </div>
   );

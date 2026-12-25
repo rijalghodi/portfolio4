@@ -93,7 +93,7 @@ All pages live in the `(with-layout)` route group, which supplies `Header` / `Fo
 
 ### Component layers
 
-- `components/ui/` — shadcn/ui primitives (configured in `components.json`, icon library `tabler-react`) _mixed with_ bespoke visual-effect components (`spotlight*`, `meteors`, `shooting-stars`, `stars-background`, `sparkles`, `glowing-effect`, `moving-border`, `north-star`). Treat the effect components as app-owned; `pnpm dlx shadcn add` will not touch them but they sit in the same folder.
+- `components/ui/` — shadcn/ui primitives (configured in `components.json`, icon library `lucide`) _mixed with_ bespoke visual-effect components (`spotlight*`, `meteors`, `shooting-stars`, `stars-background`, `sparkles`, `glowing-effect`, `moving-border`, `north-star`). Treat the effect components as app-owned; `pnpm dlx shadcn add` will not touch them but they sit in the same folder.
 - `components/elements/` — composed, app-specific pieces (header, footer, cards, contact form).
 - `components/sections/` — full homepage sections, each taking already-mapped camelCase props.
 
@@ -149,8 +149,16 @@ require `sanity` v5 and `@sanity/client` v7+ as peers. Only the client surface i
 never `next-sanity/studio` — so its `sanity` and `styled-components` peers do not apply, and
 `.npmrc` sets `strict-peer-dependencies=false`.
 
-`lucide-react` v1 removed **all** brand icons. Brand marks come from `@tabler/icons-react`
-(`IconBrandGithub` and friends); don't reach for lucide for those.
+`lucide-react` v1 removed **all** brand icons, and `@tabler/icons-react` has been removed from
+the project. Brand marks are hand-rolled local components — `components/ui/icon-github.tsx` and
+`icon-linkedin.tsx`. Add further brand icons the same way rather than reinstating an icon pack.
+
+Those local icons take plain `SVGProps<SVGSVGElement>` and size themselves with `width/height: 1em`,
+so they have **no** `size` prop: size them with a utility class (`className="size-4"`), unlike
+lucide icons which do accept `size={16}`.
+
+Spinners use `LoaderCircle`. Lucide still exports `Loader2` as a deprecated alias for the same
+glyph; prefer the canonical name.
 
 Deliberately removed as unused — do not reinstall without a call site: `typed.js`, `axios`,
 `styled-components`, `@react-three/fiber` (its v8 peer range `>=18 <19` also blocked React 19).

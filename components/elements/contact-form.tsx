@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
-import { Loader2, Send, X } from "lucide-react";
+import { LoaderCircle, Send, X } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -172,7 +172,7 @@ export function ContactForm({
                     disabled={isPending}
                   >
                     {isPending ? (
-                      <Loader2 className="animate-spin mr-2" />
+                      <LoaderCircle className="animate-spin mr-2" />
                     ) : (
                       <Send className="mr-2" />
                     )}

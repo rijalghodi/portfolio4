@@ -1,5 +1,5 @@
+import { Moon, Sun } from "lucide-react";
 // ThemeSwitcher.js
-import { IconMoon, IconSun } from "@tabler/icons-react";
 
 import { useTheme } from "@/contexts/theme-context";
 
@@ -16,7 +16,7 @@ function ThemeSwitcher() {
       size="icon-lg"
       onClick={toggleTheme}
     >
-      {theme === "light" ? <IconMoon /> : <IconSun />}
+      {theme === "light" ? <Moon /> : <Sun />}
     </Button>
   );
 }

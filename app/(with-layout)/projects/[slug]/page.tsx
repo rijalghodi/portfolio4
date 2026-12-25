@@ -1,4 +1,4 @@
-import { IconArrowLeft, IconBrandGithub, IconExternalLink } from "@tabler/icons-react";
+import { ArrowLeft, ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import { ProjectPreviewCarousel } from "@/components/elements/project-preview-carousel";
 import { badgeVariants } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { IconGithub } from "@/components/ui/icon-github";
 import { PortableTextRenderer } from "@/components/ui/portable-text-renderer/portable-text-renderer";
 import { Reveal } from "@/components/ui/reveal";
 import { BRAND, metadata as brandMetadata } from "@/lib/brand";
@@ -70,7 +71,7 @@ export default async function ProjectPage({ params }: ProjectProps) {
       <div className="relative max-w-screen-lg mx-auto pt-2">
         <Button variant="ghost" size="default" radius="full" asChild>
           <Link href="/projects">
-            <IconArrowLeft />
+            <ArrowLeft />
             Projects
           </Link>
         </Button>
@@ -139,7 +140,7 @@ export default async function ProjectPage({ params }: ProjectProps) {
             {project?.demo_link && (
               <Button asChild variant="default" className="rounded-full">
                 <Link href={project?.demo_link} target="_blank">
-                  <IconExternalLink size={16} />
+                  <ExternalLink size={16} />
                   See Demo
                 </Link>
               </Button>
@@ -147,7 +148,7 @@ export default async function ProjectPage({ params }: ProjectProps) {
             {project?.source_link && (
               <Button asChild variant="outline" className="rounded-full">
                 <Link href={project?.source_link} target="_blank">
-                  <IconBrandGithub size={16} />
+                  <IconGithub className="size-4" />
                   Source Code
                 </Link>
               </Button>

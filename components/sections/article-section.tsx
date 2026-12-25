@@ -1,5 +1,6 @@
 "use client";
-import { IconArrowRight } from "@tabler/icons-react";
+
+import { ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
 
@@ -39,7 +40,7 @@ export function ArticleSection({ articles }: { articles: IArticle[] }) {
         <motion.div {...reveal()} className="flex justify-center mt-8">
           <Button variant="outline" radius="full" asChild>
             <Link href="/articles">
-              All Articles <IconArrowRight />
+              All Articles <ArrowRight />
             </Link>
           </Button>
         </motion.div>

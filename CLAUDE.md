@@ -57,7 +57,7 @@ before trusting those results. Note that SVGs here are imported as React compone
 
 ## Architecture
 
-Next.js 15 App Router portfolio for rijalghodi.dev. All content comes from **Sanity CMS**; this repo contains no Sanity Studio or schema (see the `archive-sanity-coupled` remote branch for the previously coupled setup).
+Next.js 16 App Router portfolio for rijalghodi.dev, on React 19 and bundled by Turbopack. All content comes from **Sanity CMS**; this repo contains no Sanity Studio or schema (see the `archive-sanity-coupled` remote branch for the previously coupled setup).
 
 ### Content pipeline
 
@@ -85,7 +85,7 @@ This is a single-user auth scheme, not real multi-user auth: there is no middlew
 
 ### Route structure
 
-All pages live in the `(with-layout)` route group, which supplies `Header` / `Footer` / `RevalidateAffix` and the page padding. `app/layout.tsx` holds fonts, Google Analytics, and the provider stack: `ThemeProvider` → `ReactQueryProvider` → `AOSInit` → `ContactFormProvider`, plus `Toaster`.
+All pages live in the `(with-layout)` route group, which supplies `Header` / `Footer` / `RevalidateAffix` and the page padding. `app/layout.tsx` holds fonts, Google Analytics, and the provider stack: `ThemeProvider` → `ReactQueryProvider` → `ContactFormProvider`, plus `Toaster`.
 
 `[slug]` routes export `generateMetadata` that spreads `metadata` from `lib/brand.ts` and overrides title/description/OG image from the fetched document. There is no `generateStaticParams` anywhere — dynamic routes render on first request and are then cached.
 
@@ -103,7 +103,11 @@ All pages live in the `(with-layout)` route group, which supplies `Header` / `Fo
 
 Tailwind 3 with CSS variables in `app/globals.css`. The palette extends the usual shadcn tokens with `silent` and `primary-hover` / `muted-hover` / `silent-hover` variants. Dark mode is effectively forced — `<html data-theme="dark">` and `<body class="dark">` are hardcoded in the root layout, and `contexts/theme-context.tsx` keeps a `toggleTheme` that mutates the DOM directly but persists nothing (its localStorage logic is commented out as deprecated). `next-themes` is installed but unused. Don't assume light mode works.
 
-SVG imports are compiled by `@svgr/webpack` (see `next.config.mjs`).
+SVG imports are compiled to React components by `@svgr/webpack`, registered under
+`turbopack.rules` in `next.config.mjs`. Next 16 fails the build outright if a `webpack()` hook is
+present, so that loader must stay expressed as a Turbopack rule — don't reintroduce `webpack()`.
+Next types `*.svg` as `any`, so TypeScript will not catch a broken SVG pipeline; verify by
+rendering a page that uses the header or footer logo.
 
 ## Environment variables
 
@@ -113,8 +117,52 @@ SVG imports are compiled by `@svgr/webpack` (see `next.config.mjs`).
 
 Sanity reads use `useCdn: false` (`lib/sanity/client-config.ts`), so every fetch hits the API directly.
 
-## Unused dependencies
+## Dependency notes
 
-Confirmed installed but imported nowhere in `app/`, `components/`, `lib/`, `hooks/`, `contexts/`, `data/`: `typed.js`, `@react-three/fiber`, `styled-components`, `axios`. `@react-three/fiber` v8 in particular pins the project to React 18. `@tsparticles/*` is used only by `components/ui/sparkles.tsx`.
+Scroll reveals go through `components/ui/reveal.tsx`, which replaced `aos`. AOS was removed
+because it stamped `aos-init` / `aos-animate` onto server-rendered nodes before React hydrated
+them; React 18 silently patched that, React 19 reports it as a hydration mismatch and refuses to
+patch. Nothing may mutate `className` or inline style outside React.
 
-`aos` is used widely (17 files) — it is the scroll-reveal mechanism, initialized by `contexts/aos-init.tsx` with its CSS imported in the root layout. `motion` (v12) is used for the richer effect components. Both are live; don't remove either without migrating the call sites.
+The module exports two things, and which one you use depends on the component you are in:
+
+- `reveal(delayMs)` — spread onto a `motion.*` element inside an **existing client component**.
+  Keep the original tag (`<motion.p {...reveal(50)}>`, not a wrapping div) so flex/grid layout is
+  unchanged.
+- `<Reveal as="h1" delay={50}>` — the client boundary, for use **from a server component**. Never
+  import `motion` into a server component; it will force `"use client"` and break async data
+  fetching in the page.
+
+For a non-native host, wrap it with `motion.create` (see `MotionCard` in `experience-card.tsx` and
+`MotionImage` in `about-section.tsx`) rather than adding a wrapper element.
+
+`motion` renders the `initial` state into the SSR HTML as an inline style, so markup carries
+`opacity:0;transform:translateY(16px)` before hydration — that is expected, and is what makes
+server and client agree. Note `Timeline.Item` only destructures `{ children }`, so animation props
+passed to it are silently discarded.
+
+`@tsparticles/*` is used only by `components/ui/sparkles.tsx`.
+
+`next-sanity` is pinned to v11 because that is the lowest major supporting Next 16. v12+ exist but
+require `sanity` v5 and `@sanity/client` v7+ as peers. Only the client surface is imported here
+(`createClient`, `groq`, `ClientConfig`, `PortableTextBlock`, `FilteredResponseQueryOptions`) —
+never `next-sanity/studio` — so its `sanity` and `styled-components` peers do not apply, and
+`.npmrc` sets `strict-peer-dependencies=false`.
+
+`lucide-react` v1 removed **all** brand icons. Brand marks come from `@tabler/icons-react`
+(`IconBrandGithub` and friends); don't reach for lucide for those.
+
+Deliberately removed as unused — do not reinstall without a call site: `typed.js`, `axios`,
+`styled-components`, `@react-three/fiber` (its v8 peer range `>=18 <19` also blocked React 19).
+
+These majors are available but intentionally not taken, each carrying its own breaking changes:
+`motion` 15, `@portabletext/react` 8, `sonner` 2, `@tsparticles/*` 4, `react-syntax-highlighter` 16.
+The installed versions all support React 19.
+
+## AGENTS.md
+
+`next dev` regenerates `AGENTS.md` on every run (Next 16.4+ writes only that file, not `CLAUDE.md`).
+It points at the version-matched docs in `node_modules/next/dist/docs/` — read those rather than
+relying on remembered Next APIs. Disable with `agentRules: false` / `experimental.agentUpgrade:
+false` in `next.config.mjs`. `next dev` may also rewrite `tsconfig.json`, which can leave it
+unformatted; `pnpm format` settles it.

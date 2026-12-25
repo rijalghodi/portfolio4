@@ -1,11 +1,14 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  webpack(config) {
-    config.module.rules.push({
-      test: /\.svg$/,
-      use: ["@svgr/webpack"],
-    });
-    return config;
+  // Next 16 runs Turbopack by default. The previous `webpack()` hook that registered
+  // @svgr/webpack is expressed here instead; keeping a `webpack()` hook would fail the build.
+  turbopack: {
+    rules: {
+      "*.svg": {
+        loaders: ["@svgr/webpack"],
+        as: "*.js",
+      },
+    },
   },
   compiler: {
     removeConsole: process.env.NODE_ENV === "production",

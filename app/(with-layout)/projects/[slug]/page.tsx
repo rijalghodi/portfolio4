@@ -68,7 +68,7 @@ export default async function ProjectPage({ params }: ProjectProps) {
   return (
     <>
       <div className="relative max-w-screen-lg mx-auto pt-2">
-        <div className="absolute inset-0 z-0">
+        <div className="pointer-events-none absolute inset-0 z-0">
           <Spotlight />
         </div>
         <Button variant="ghost" size="default" radius="full" asChild>
@@ -79,17 +79,6 @@ export default async function ProjectPage({ params }: ProjectProps) {
         </Button>
         <article className="relative max-w-screen-lg w-full mx-auto pt-4 pb-12 flex flex-col gap-9">
           <header className="flex flex-col gap-5">
-            {project?.icon_url && (
-              <Reveal as="figure">
-                <Image
-                  src={project?.icon_url}
-                  alt="Icon"
-                  width={50}
-                  height={50}
-                  className="rounded-md h-10 w-auto overflow-clip object-fill"
-                />
-              </Reveal>
-            )}
             {/* Title block and actions sit side by side from md up, stacked below it. */}
             <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-8">
               <div className="flex min-w-0 flex-col gap-5 md:flex-1">

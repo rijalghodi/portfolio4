@@ -1,110 +1,90 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 
 import { reveal } from "@/components/ui/reveal";
-import { cn } from "@/lib/utils";
 import { ITechnology } from "@/types/technology";
 
 import AccessibleDiv from "../ui/accessible-div";
-import { badgeVariants } from "../ui/badge";
 export type ProjectGlimps = {
   name: string;
   description?: string;
   slug?: string;
-  iconUrl?: string;
-  coverImageUrl?: string;
+  previewImageUrl?: string;
+  previewImageAlt?: string;
   role?: string;
   titleTag?: "p" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
   technologies?: ITechnology[];
 };
+
 export function ProjectCard({
-  description: shortDesc,
+  description,
   name,
   slug,
-  iconUrl,
+  previewImageUrl,
+  previewImageAlt,
   role,
   titleTag = "p",
   technologies,
 }: ProjectGlimps) {
-  // const coverImageUrl = null;
-  const Wrapper = ({ children }: any) => {
-    return slug ? (
-      <Link
-        href={`/projects/${slug}`}
-        onClick={(e: any) => e.stopPropagation()}
-        className="group relative"
-      >
-        {children}
-      </Link>
-    ) : (
-      children
-    );
-  };
-  return (
-    <Wrapper>
-      {/* Image background */}
-      <motion.div
-        {...reveal()}
-        className={cn(
-          "min-h-72 w-full rounded-2xl border overflow-hidden relative px-6 py-6 flex flex-col justify-end bg-background/50 hover:bg-muted/50 dark:bg-muted/50 dark:hover:bg-silent/50 backdrop-blur-md",
-        )}
-        // style={{
-        //   backgroundImage: coverImageUrl ? `url(${coverImageUrl})` : 'none',
-        // }}
-      >
-        <div className="relative flex flex-col gap-4">
-          <div className="flex flex-col gap-4">
-            <div>
-              {iconUrl && (
-                <Image
-                  src={iconUrl}
-                  alt="Icon"
-                  width={50}
-                  height={50}
-                  className="rounded-md h-10 w-auto overflow-clip object-fill"
-                />
-              )}
-            </div>
-            <div className="flex justify-between group">
-              <AccessibleDiv
-                tag={titleTag}
-                className="text-foreground font-medium text-xl tracking-normal"
-              >
-                {name}
-              </AccessibleDiv>
-              <ArrowRight
-                size={24}
-                className="opacity-0 text-primary group-hover:opacity-100 transition-transform ease-in duration-300 group-hover:translate-x-2"
-              />
-            </div>
+  // Container queries: the image fills the right half of a wide card and the top of a narrow one.
+  const card = (
+    <motion.div
+      {...reveal()}
+      className="@container h-full overflow-hidden rounded-xl border bg-card/60 transition-colors duration-300 group-hover:bg-card"
+    >
+      <div className="flex h-full flex-col-reverse justify-end @2xl:flex-row @2xl:justify-between">
+        <div className="flex min-w-0 flex-1 flex-col justify-between gap-8 p-6 @2xl:p-8">
+          <div className="space-y-2">
+            <AccessibleDiv
+              tag={titleTag}
+              className="text-2xl font-medium tracking-tight text-foreground @2xl:text-3xl"
+            >
+              {name}
+            </AccessibleDiv>
+            {description && (
+              <p className="text-base text-pretty text-muted-foreground">{description}</p>
+            )}
           </div>
-          <p className="text-normal">{shortDesc}</p>
-          <p className=" font-medium text-xs font-mono uppercase">{role}</p>
-          {technologies && technologies.length > 0 && (
-            <div className="flex gap-2 flex-wrap items-center">
-              {technologies.slice(0, 4).map((tech) => (
-                <div key={tech.name} className={badgeVariants({ variant: "secondary" })}>
-                  {tech.icon_url && (
-                    <Image
-                      src={tech.icon_url}
-                      width={18}
-                      height={18}
-                      alt="tech icon"
-                      className="rounded-full overflow-clip object-fill"
-                    />
-                  )}
-                  <span className="text-muted-foreground text-xs font-semibold">{tech.name}</span>
-                </div>
-              ))}
-            </div>
-          )}
+          <div className="space-y-1 text-sm">
+            {role && <p className="text-foreground">{role}</p>}
+            {technologies && technologies.length > 0 && (
+              <p className="text-muted-foreground">
+                {technologies
+                  .slice(0, 4)
+                  .map((tech) => tech.name)
+                  .join(", ")}
+              </p>
+            )}
+          </div>
         </div>
-      </motion.div>
-    </Wrapper>
+
+        {previewImageUrl && (
+          <div className="relative aspect-[1200/630] w-full shrink-0 bg-muted @2xl:w-[50%]">
+            <Image
+              src={previewImageUrl}
+              alt={previewImageAlt ?? `${name} preview`}
+              fill
+              sizes="(min-width: 1024px) 594px, 100vw"
+              className="object-cover object-top"
+            />
+          </div>
+        )}
+      </div>
+    </motion.div>
+  );
+
+  if (!slug) return card;
+
+  return (
+    <Link
+      href={`/projects/${slug}`}
+      className="group block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      {card}
+    </Link>
   );
 }
 

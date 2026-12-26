@@ -17,7 +17,7 @@ export default async function Home() {
   return (
     <>
       <div className="relative">
-        <div className="absolute inset-0 z-0">
+        <div className="pointer-events-none absolute inset-0 z-0">
           <Spotlight />
         </div>
         <HeroSection title={about?.hero_title} description={about?.hero_description} />
@@ -32,7 +32,6 @@ export default async function Home() {
               : project.cover_image_alt,
             description: project.description,
             slug: project.slug,
-            iconUrl: project.icon_url,
             role: project.role,
             technologies: project.technologies,
           }))}

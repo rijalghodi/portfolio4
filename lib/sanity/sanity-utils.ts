@@ -29,6 +29,8 @@ export async function getProjects(start?: number, pageSize?: number): Promise<IP
         "icon_url": icon.asset->url,
         "cover_image_url": cover_image.asset->url,
         "cover_image_alt": cover_image.alt,
+        "preview_image_url": previews[defined(asset)][0].asset->url,
+        "preview_image_alt": previews[defined(asset)][0].alt,
          technologies[]->{
           _id,
           name,

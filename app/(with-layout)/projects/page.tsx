@@ -31,7 +31,6 @@ export default async function Project() {
                   name={project.name}
                   description={project.description}
                   slug={project.slug}
-                  iconUrl={project.icon_url}
                   previewImageUrl={project.preview_image_url ?? project.cover_image_url}
                   previewImageAlt={
                     project.preview_image_url ? project.preview_image_alt : project.cover_image_alt

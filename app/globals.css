@@ -44,6 +44,8 @@
   --color-silent-hover: var(--silent-hover);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
@@ -153,6 +155,8 @@
     --silent-foreground: hsl(240 3.8% 36.1%);
     --accent: hsl(225.35 84% 49%);
     --accent-foreground: hsl(0 0% 97%);
+    --secondary: hsl(211 36.6% 16.1%);
+    --secondary-foreground: hsl(0 0% 97%);
     --destructive: hsl(0 84.2% 60.2%);
     --destructive-foreground: hsl(0 0% 98%);
     --border: hsl(240 5.9% 85%);
@@ -185,6 +189,8 @@
     --silent-foreground: hsl(0 0% 80%);
     --accent: hsl(211.97 100% 66%);
     --accent-foreground: hsl(0 0% 0%);
+    --secondary: hsl(0 0% 99%);
+    --secondary-foreground: hsl(212 31% 12%);
     --destructive: hsl(0 62.8% 62%);
     --destructive-foreground: hsl(0 85.7% 97.3%);
     --border: hsl(211 31.2% 30.2%);

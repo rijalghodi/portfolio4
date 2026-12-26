@@ -11,6 +11,7 @@ import LogoDark from "@/public/logo-dark.svg";
 import LogoLight from "@/public/logo-light.svg";
 
 import { Button } from "../ui/button";
+import { ButtonRoll } from "../ui/button-roll";
 import { Drawer, DrawerClose, DrawerContent, DrawerTrigger } from "../ui/drawer";
 import { ThemeSwitcher } from "../ui/theme-switcher";
 import { useContactMe } from "./contact-form-context";
@@ -133,11 +134,11 @@ export function Header() {
             </ul>
           </nav>
         </div>
-        <div className="flex gap-4">
+        <div className="flex gap-3">
           <div className="hidden md:block">
-            <Button variant="default" className="rounded-full" onClick={open}>
+            <ButtonRoll className="rounded-full" onClick={open}>
               Contact Me
-            </Button>
+            </ButtonRoll>
           </div>
           <ThemeSwitcher />
           <div className="block md:hidden">

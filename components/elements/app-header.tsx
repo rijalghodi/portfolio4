@@ -29,15 +29,11 @@ const MENUS: Menu[] = [
   },
   {
     title: "Projects",
-    link: "/projects",
+    link: "#projects",
   },
-  // {
-  //   title: "Articles",
-  //   link: "/articles",
-  // },
   {
     title: "About Me",
-    link: "/about",
+    link: "#about",
   },
 ];
 

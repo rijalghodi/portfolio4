@@ -4,12 +4,10 @@ import { Send } from "lucide-react";
 
 import { useContactMe } from "@/components/elements/contact-form-context";
 import { useTheme } from "@/contexts/theme-context";
-import { contactEmail } from "@/data/contact";
 import LogoDark from "@/public/logo-dark.svg";
 import LogoLight from "@/public/logo-light.svg";
 
 import { Button } from "../ui/button";
-import { CopyButton } from "../ui/copy-button";
 import { SocialLinks } from "./social-links";
 
 export function Footer() {
@@ -30,13 +28,6 @@ export function Footer() {
             <Send />
             Contact Me
           </Button>
-          <CopyButton
-            value={contactEmail}
-            labelDefault="Copy Email"
-            labelCopied="Email Copied"
-            variant="secondary"
-            radius="full"
-          />
         </div>
         <div className="flex gap-8 items-center">
           <SocialLinks />

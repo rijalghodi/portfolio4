@@ -131,7 +131,7 @@ a one-person site needs.
 
 ### Route structure
 
-All pages live in the `(with-layout)` route group, which supplies `Header` / `Footer` and the page padding. `app/layout.tsx` holds fonts, Google Analytics, and the provider stack: `ThemeProvider` → `ReactQueryProvider` → `ContactFormProvider`, plus `Toaster`.
+All pages live in the `(with-layout)` route group, which supplies `Header` / `Footer` and the page padding. `app/layout.tsx` holds fonts, Google Analytics, and the provider stack: `ThemeProvider` → `ReactQueryProvider` → `MotionProvider` → `ContactFormProvider`, plus `Toaster`.
 
 `[slug]` routes export `generateMetadata` that spreads `metadata` from `lib/brand.ts` and overrides title/description/OG image from the fetched document. There is no `generateStaticParams` anywhere — dynamic routes render on first request and are then cached.
 
@@ -230,8 +230,10 @@ For a non-native host, wrap it with `motion.create` (see `MotionCard` in `experi
 `MotionImage` in `about-section.tsx`) rather than adding a wrapper element.
 
 `motion` renders the `initial` state into the SSR HTML as an inline style, so markup carries
-`opacity:0;transform:translateY(16px)` before hydration — that is expected, and is what makes
-server and client agree. Note `Timeline.Item` only destructures `{ children }`, so animation props
+`transform:translateY(16px)` before hydration — that is expected, and is what makes server and
+client agree. `reveal()` deliberately doesn't animate opacity, so content is never hidden before it
+scrolls into view. The home page is the exception: it fades items in one by one, replaying each time they scroll into view, through
+`components/ui/reveal-sequence.tsx`, with a `<noscript>` override that shows them without JS. `contexts/motion-context.tsx` disables them for `prefers-reduced-motion`. Note `Timeline.Item` only destructures `{ children }`, so animation props
 passed to it are silently discarded.
 
 `next-sanity` is pinned to v11 because that is the lowest major supporting Next 16. v12+ exist but

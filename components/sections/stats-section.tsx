@@ -1,15 +1,13 @@
 "use client";
 
+import { motion } from "motion/react";
+
+import { Sequence, sequenceItem } from "@/components/ui/reveal-sequence";
+
 type Stat = {
   number: string;
   label: string;
 };
-
-const FALLBACK_STATS: Stat[] = [
-  { number: "2+", label: "Years of experience in front-end" },
-  { number: "10+", label: "Successful projects delivered" },
-  { number: "99%", label: "Client satisfaction rate" },
-];
 
 /**
  * Sanity stores each stat as one plain string, `"<number> -- <label>"` — for
@@ -18,9 +16,7 @@ const FALLBACK_STATS: Stat[] = [
  * side, are dropped rather than rendered half-empty.
  */
 export function parseStats(stats?: string[]): Stat[] {
-  if (!stats?.length) return FALLBACK_STATS;
-
-  const parsed = stats.flatMap((entry) => {
+  return (stats ?? []).flatMap((entry) => {
     const separator = entry.indexOf("--");
     if (separator === -1) return [];
 
@@ -28,30 +24,39 @@ export function parseStats(stats?: string[]): Stat[] {
     const label = entry.slice(separator + 2).trim();
     return number && label ? [{ number, label }] : [];
   });
-
-  return parsed.length ? parsed : FALLBACK_STATS;
 }
 
 /** Reproduces the original three-column rhythm: flush left, centred, flush right. */
 function alignment(index: number, total: number) {
   if (index === 0) return "justify-start";
-  if (index === total - 1) return "justify-start xs:justify-end";
-  return "justify-start xs:justify-center";
+  if (index === total - 1) return "justify-start lg:justify-end";
+  return "justify-start lg:justify-center";
 }
 
 export function StatsSection({ stats }: { stats?: string[] }) {
   const items = parseStats(stats);
 
+  if (!items.length) return null;
+
   return (
-    <div className="max-w-screen-lg w-full mx-auto">
-      <ul className="grid grid-cols-1 lg:grid-cols-3 gap-6 gap-y-12">
+    <section className="py-12" id="achievements" aria-label="Key achievements">
+      <Sequence
+        as="ul"
+        staggerMs={120}
+        delayMs={200}
+        className="grid grid-cols-1 lg:grid-cols-3 gap-6 gap-y-8 max-w-screen-lg w-full mx-auto"
+      >
         {items.map((stat, i) => (
-          <li key={`${stat.number}-${stat.label}`} className={`flex ${alignment(i, items.length)}`}>
+          <motion.li
+            {...sequenceItem}
+            key={`${stat.number}-${stat.label}`}
+            className={`flex ${alignment(i, items.length)}`}
+          >
             <StatsCard {...stat} />
-          </li>
+          </motion.li>
         ))}
-      </ul>
-    </div>
+      </Sequence>
+    </section>
   );
 }
 

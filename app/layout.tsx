@@ -2,17 +2,18 @@ import "./globals.css";
 
 import { GoogleAnalytics } from "@next/third-parties/google";
 import type { Metadata } from "next";
-import { Geist_Mono } from "next/font/google";
+import { Geist_Mono, Source_Code_Pro } from "next/font/google";
 import localFont from "next/font/local";
 
 import { ContactFormProvider } from "@/components/elements/contact-form-context";
 import { Toaster } from "@/components/ui/sonner";
+import { MotionProvider } from "@/contexts/motion-context";
 import { ReactQueryProvider } from "@/contexts/react-query-context";
 import { ThemeProvider } from "@/contexts/theme-context";
 import { metadata as brandMetadata } from "@/lib/brand";
 import { env } from "@/lib/env";
 
-const geistSans = localFont({
+const sansFont = localFont({
   src: [
     {
       path: "./fonts/geist-sans-latin-wght-normal.woff2",
@@ -25,13 +26,13 @@ const geistSans = localFont({
       style: "italic",
     },
   ],
-  variable: "--font-geist-sans",
+  variable: "--font-sans",
   fallback: ["sans-serif"],
 });
 
-const geistMono = Geist_Mono({
+const monoFont = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-geist-mono",
+  variable: "--font-mono",
 });
 
 export const metadata: Metadata = brandMetadata;
@@ -45,11 +46,13 @@ export default function RootLayout({
     <html lang="en" data-theme="dark">
       <GoogleAnalytics gaId={env.NEXT_PUBLIC_GA_ID} />
       <body
-        className={`${geistSans.className} ${geistSans.variable} ${geistMono.variable} antialiased dark`}
+        className={`${sansFont.className} ${sansFont.variable} ${monoFont.variable} antialiased dark`}
       >
         <ThemeProvider>
           <ReactQueryProvider>
-            <ContactFormProvider>{children}</ContactFormProvider>
+            <MotionProvider>
+              <ContactFormProvider>{children}</ContactFormProvider>
+            </MotionProvider>
             <Toaster />
           </ReactQueryProvider>
         </ThemeProvider>

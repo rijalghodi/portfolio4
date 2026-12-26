@@ -80,6 +80,8 @@ export const experience: SchemaTypeDefinition = {
       name: "description",
       title: "Description",
       type: "array",
+      description:
+        "One achievement per bullet, strongest first. The home page shows the first three, the About page shows all.",
       of: [{ type: "block" }],
     },
   ],

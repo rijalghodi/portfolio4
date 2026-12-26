@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { reveal } from "@/components/ui/reveal";
+import type { sequenceItem } from "@/components/ui/reveal-sequence";
 import { ITechnology } from "@/types/technology";
 
 import AccessibleDiv from "../ui/accessible-div";
@@ -20,6 +21,11 @@ export type ProjectGlimps = {
   technologies?: ITechnology[];
 };
 
+type ProjectCardProps = ProjectGlimps & {
+  /** Entrance animation. Defaults to the plain slide. */
+  revealProps?: ReturnType<typeof reveal> | typeof sequenceItem;
+};
+
 export function ProjectCard({
   description,
   name,
@@ -29,11 +35,12 @@ export function ProjectCard({
   role,
   titleTag = "p",
   technologies,
-}: ProjectGlimps) {
+  revealProps = reveal(),
+}: ProjectCardProps) {
   // Container queries: the image fills the right half of a wide card and the top of a narrow one.
   const card = (
     <motion.div
-      {...reveal()}
+      {...revealProps}
       className="@container h-full overflow-hidden rounded-xl border bg-card/60 transition-colors duration-300 group-hover:bg-card"
     >
       <div className="flex h-full flex-col-reverse justify-end @2xl:flex-row @2xl:justify-between">

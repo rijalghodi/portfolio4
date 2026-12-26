@@ -20,7 +20,7 @@ export async function getProjects(start?: number, pageSize?: number): Promise<IP
   const endIndex = startIndex + size;
 
   return await createClient(clientConfig).fetch(
-    groq`*[_type == "project"] | order(pinned desc, date desc) [${startIndex}...${endIndex}] {
+    groq`*[_type == "project"] | order(coalesce(sort_order, 9999) asc, pinned desc, date desc) [${startIndex}...${endIndex}] {
         _id,
         _createdAt,
         name,
@@ -71,11 +71,11 @@ export async function getProjectBySlug(slug: string): Promise<IProject | null> {
         source_link,
         content[]{
           ...,
-          _type == "code" => { 
-              language, 
-              code, 
-              filename, 
-              highlightedLines 
+          _type == "code" => {
+              language,
+              code,
+              filename,
+              highlightedLines
           }
         }
       }`,
@@ -121,11 +121,11 @@ export async function getArticleBySlug(
         toc,
         content[]{
           ...,
-          _type == "code" => { 
-              language, 
-              code, 
-              filename, 
-              highlightedLines 
+          _type == "code" => {
+              language,
+              code,
+              filename,
+              highlightedLines
           }
       }
       }`,
@@ -169,7 +169,7 @@ export async function getExpereinces(page?: number, limit?: number): Promise<IEx
   const start = ((page ?? 1) - 1) * (limit ?? 100); // Calculate the start index for pagination
 
   return await createClient(clientConfig).fetch(
-    groq`*[_type == "experience"] | order(pinned asc, start_date desc) [${start}...${start + (limit ?? 100)}] {
+    groq`*[_type == "experience"] | order(coalesce(pinned, false) desc, start_date desc) [${start}...${start + (limit ?? 100)}] {
       _id,
       _createdAt,
       "icon_url": icon.asset->url,

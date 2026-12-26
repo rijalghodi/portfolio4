@@ -20,7 +20,15 @@ export const project: SchemaTypeDefinition = {
       name: "pinned",
       title: "Pinned",
       type: "boolean",
-      description: "Pin this article to appear at the top",
+      description: "Pin this project above unpinned ones. Sort order takes priority over this.",
+    },
+    {
+      name: "sort_order",
+      title: "Sort order",
+      type: "number",
+      description:
+        "Lowest number first. The home page features the first three projects. Projects without a number come after numbered ones.",
+      validation: (rule) => rule.integer().min(1),
     },
     {
       name: "description",

@@ -67,7 +67,7 @@ export function Header() {
             timeoutId.current = null;
           }, 300);
         }
-      } else if (currentY < lastScrollY.current - 10) {
+      } else if (currentY < lastScrollY.current) {
         // scrolling up
         if (timeoutId.current) {
           clearTimeout(timeoutId.current);

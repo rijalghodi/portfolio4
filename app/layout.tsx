@@ -2,7 +2,8 @@ import "./globals.css";
 
 import { GoogleAnalytics } from "@next/third-parties/google";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 
 import { ContactFormProvider } from "@/components/elements/contact-form-context";
 import { Toaster } from "@/components/ui/sonner";
@@ -11,9 +12,21 @@ import { ThemeProvider } from "@/contexts/theme-context";
 import { metadata as brandMetadata } from "@/lib/brand";
 import { env } from "@/lib/env";
 
-const geistSans = Geist({
-  subsets: ["latin"],
+const geistSans = localFont({
+  src: [
+    {
+      path: "./fonts/geist-sans-latin-wght-normal.woff2",
+      weight: "100 900",
+      style: "normal",
+    },
+    {
+      path: "./fonts/geist-sans-latin-wght-italic.woff2",
+      weight: "100 900",
+      style: "italic",
+    },
+  ],
   variable: "--font-geist-sans",
+  fallback: ["sans-serif"],
 });
 
 const geistMono = Geist_Mono({

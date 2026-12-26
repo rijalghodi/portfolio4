@@ -49,7 +49,7 @@ export function HeroSection() {
             <div className="flex gap-3 items-start">
               <motion.div {...reveal(200)}>
                 <p className="text-lg sm:text-xl py-4 text-foreground !leading-relaxed text-wrap-balance break-words">
-                  2+ years of experience building modern React applications with strong backend
+                  4+ years of experience building modern React applications with strong backend
                   foundations.
                 </p>
               </motion.div>

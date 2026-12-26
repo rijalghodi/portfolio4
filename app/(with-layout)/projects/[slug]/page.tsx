@@ -67,10 +67,10 @@ export default async function ProjectPage({ params }: ProjectProps) {
 
   return (
     <>
-      <div className="absolute inset-0 z-0">
-        <Spotlight />
-      </div>
       <div className="relative max-w-screen-lg mx-auto pt-2">
+        <div className="absolute inset-0 z-0">
+          <Spotlight />
+        </div>
         <Button variant="ghost" size="default" radius="full" asChild>
           <Link href="/#projects">
             <ArrowLeft />

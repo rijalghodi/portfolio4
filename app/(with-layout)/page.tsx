@@ -16,10 +16,10 @@ export default async function Home() {
 
   return (
     <>
-      <div className="absolute inset-0 z-0">
-        <Spotlight />
-      </div>
       <div className="relative">
+        <div className="absolute inset-0 z-0">
+          <Spotlight />
+        </div>
         <HeroSection title={about?.hero_title} description={about?.hero_description} />
         <AboutSection cvUrl={about?.cv?.url} aboutShort={about?.about_short} stats={about?.stats} />
         <TechSection />

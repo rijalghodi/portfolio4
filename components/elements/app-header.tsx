@@ -1,11 +1,12 @@
 "use client";
 
-import { MenuIcon, Send, X } from "lucide-react";
+import { ArrowUpRight, ExternalLink, MenuIcon, Send, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
 
 import { useTheme } from "@/contexts/theme-context";
+import { contactGithubLink } from "@/data/contact";
 import { cn } from "@/lib/utils";
 import LogoDark from "@/public/logo-dark.svg";
 import LogoLight from "@/public/logo-light.svg";
@@ -24,16 +25,17 @@ type Menu = {
 
 const MENUS: Menu[] = [
   {
-    title: "Home",
-    link: "/",
-  },
-  {
     title: "Projects",
     link: "#projects",
   },
   {
     title: "About Me",
-    link: "#about",
+    link: "#",
+  },
+  {
+    title: "Github",
+    link: contactGithubLink,
+    openInNewTab: true,
   },
 ];
 
@@ -117,13 +119,15 @@ export function Header() {
                 <li key={menu.link}>
                   <Link
                     href={menu.link}
+                    target={menu.openInNewTab ? "_blank" : "_self"}
                     className={cn(
-                      "font-medium px-4 py-2 hover:bg-muted/80 rounded-full dark:text-muted-foreground dark:hover:text-foreground",
+                      "inline-flex gap-1 items-center font-medium px-4 py-2 hover:bg-muted/80 rounded-full dark:text-muted-foreground dark:hover:text-foreground",
                       activeMenu === menu.link &&
                         "text-primary dark:text-primary dark:hover:text-primary",
                     )}
                   >
                     {menu.title}
+                    {menu.openInNewTab && <ArrowUpRight className="size-4" />}
                   </Link>
                 </li>
               ))}

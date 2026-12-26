@@ -1,33 +1,21 @@
 import { AboutSection } from "@/components/sections/about-section";
-import { ArticleSection } from "@/components/sections/article-section";
 import { ExperienceSection } from "@/components/sections/experience-section";
 import { HeroSection } from "@/components/sections/hero-section";
 import { ProjectSection } from "@/components/sections/project-section";
 import { TechSection } from "@/components/sections/tech-section";
-import {
-  getArticles,
-  getExpereinces,
-  getLatestPinnedAbout,
-  getProjects,
-} from "@/lib/sanity/sanity-utils";
-import { IArticle } from "@/types/article";
+import { getExpereinces, getLatestPinnedAbout, getProjects } from "@/lib/sanity/sanity-utils";
 import { IProject } from "@/types/project";
 
 // export const revalidate = 7 * 24 * 60 * 60; // a week
 
 export default async function Home() {
   const projects: IProject[] = await getProjects(0, 4);
-  const articles: IArticle[] = await getArticles(0, 4);
   const about = await getLatestPinnedAbout();
   const experiences = await getExpereinces(1, 4);
 
   return (
     <>
-      <div className="fixed inset-0">
-        {/* <Spotlight /> */}
-        {/* <FallingStarsBackground minTwinkleSpeed={2} maxTwinkleSpeed={4} allStarsTwinkle starDensity={0.00006} /> */}
-        {/* <ShootingStars /> */}
-      </div>
+      <div className="fixed inset-0"></div>
       <div className="relative">
         <HeroSection />
         <AboutSection cvUrl={about?.cv?.url} />
@@ -58,7 +46,6 @@ export default async function Home() {
             stillWorking: ex.still_working,
           }))}
         />
-        {/* <ArticleSection articles={articles} /> */}
       </div>
     </>
   );

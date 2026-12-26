@@ -21,26 +21,11 @@ export default async function About() {
       <article className="z-0 bg-background pt-8 pb-16 max-w-screen-lg mx-auto">
         <section className="w-full mx-auto flex flex-col gap-8">
           <header>
-            <Reveal as="h1" className="text-4xl font-medium mb-4 text-center sm:text-left">
+            <Reveal as="h1" className="text-4xl font-medium text-center sm:text-left">
               About Me
             </Reveal>
-            <Reveal
-              delay={50}
-              className="w-full flex items-center justify-center flex-col sm:flex-row sm:justify-between gap-4 flex-wrap"
-            >
-              {about?.date && (
-                <p className="font-semibold uppercase font-mono text-sm text-center sm:text-left">
-                  Updated at{" "}
-                  {new Date(about?.date ?? about._createdAt).toLocaleDateString("en", {
-                    day: "2-digit",
-                    month: "short",
-                    year: "numeric",
-                  })}
-                </p>
-              )}
-            </Reveal>
           </header>
-          <Reveal delay={100}>
+          <Reveal delay={50}>
             {about.cv.url && (
               <Button radius="full" asChild>
                 <Link
@@ -59,22 +44,30 @@ export default async function About() {
           </Reveal>
         </section>
         <section className="flex flex-col gap-0">
-          <h2 className="text-[1.75rem] font-medium leading-snug mb-6 mt-10">My Work Experience</h2>
-          <ExperienceTimeline
-            experiences={experiences?.map((ex) => ({
-              company: ex.company,
-              companyLink: ex.url,
-              iconUrl: ex.icon_url,
-              position: ex.position,
-              category: ex.category,
-              location: ex.location,
-              startDate: ex.start_date,
-              endDate: ex.end_date,
-              shortDesc: ex.short_desc,
-              description: ex.description,
-              stillWorking: ex.still_working,
-            }))}
-          />
+          <Reveal
+            as="h2"
+            delay={150}
+            className="text-[1.75rem] font-medium leading-snug mb-6 mt-10"
+          >
+            My Work Experience
+          </Reveal>
+          <Reveal delay={200}>
+            <ExperienceTimeline
+              experiences={experiences?.map((ex) => ({
+                company: ex.company,
+                companyLink: ex.url,
+                iconUrl: ex.icon_url,
+                position: ex.position,
+                category: ex.category,
+                location: ex.location,
+                startDate: ex.start_date,
+                endDate: ex.end_date,
+                shortDesc: ex.short_desc,
+                description: ex.description,
+                stillWorking: ex.still_working,
+              }))}
+            />
+          </Reveal>
         </section>
       </article>
     </>

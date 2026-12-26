@@ -45,7 +45,7 @@ export function HeroSection({ title, description }: HeroSectionProps) {
           <div className="flex flex-col gap-5">
             <div className="flex gap-8 flex-col lg:flex-row lg:items-end lg:gap-10">
               <motion.div {...reveal(0)}>
-                <h1 className="font-mono mt-4 md:mt-2 text-5xl sm:text-6xl sm:text-start lg:text-8xl font-semibold tracking-tight !leading-snug">
+                <h1 className="font-mono mt-4 md:mt-2 text-5xl sm:text-6xl sm:text-start lg:text-8xl font-medium tracking-tight !leading-snug">
                   {lead} {tail && <span className="inline lg:hidden">{tail}</span>}
                 </h1>
               </motion.div>
@@ -76,7 +76,7 @@ export function HeroSection({ title, description }: HeroSectionProps) {
               </motion.div>
               {tail && (
                 <motion.div {...reveal(250)}>
-                  <span className="font-mono mt-4 md:mt-2 hidden lg:block text-4xl sm:text-6xl lg:text-8xl md:font-semibold tracking-tight text-end">
+                  <span className="font-mono mt-4 md:mt-2 hidden lg:block text-4xl sm:text-6xl lg:text-8xl md:font-medium tracking-tight text-end">
                     {tail}
                   </span>
                 </motion.div>

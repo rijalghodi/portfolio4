@@ -71,7 +71,7 @@ export default async function ProjectPage({ params }: ProjectProps) {
       </div> */}
       <div className="relative max-w-screen-lg mx-auto pt-2">
         <Button variant="ghost" size="default" radius="full" asChild>
-          <Link href="/projects">
+          <Link href="/#projects">
             <ArrowLeft />
             Projects
           </Link>

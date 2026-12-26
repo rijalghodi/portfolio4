@@ -11,8 +11,6 @@ import { cn } from "@/lib/utils";
 import { useContactMe } from "../elements/contact-form-context";
 import { SocialLinks } from "../elements/social-links";
 import { Button } from "../ui/button";
-import { ButtonDotFill } from "../ui/button-dot-fill";
-import { ButtonRoll } from "../ui/button-roll";
 import { CopyButton } from "../ui/copy-button";
 
 const DEFAULT_TITLE = "Full-stack Developer";
@@ -52,8 +50,8 @@ export function HeroSection({ title, description }: HeroSectionProps) {
                 </h1>
               </motion.div>
               <motion.div {...reveal(100)}>
-                <ButtonRoll
-                  variant="plain"
+                <Button
+                  variant="secondary"
                   radius="full"
                   size="xl"
                   className={cn(
@@ -66,7 +64,7 @@ export function HeroSection({ title, description }: HeroSectionProps) {
                     Projects
                     <MoveRight />
                   </Link>
-                </ButtonRoll>
+                </Button>
               </motion.div>
             </div>
 

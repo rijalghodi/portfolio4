@@ -15,7 +15,6 @@ export default async function Home() {
 
   return (
     <>
-      <div className="fixed inset-0"></div>
       <div className="relative">
         <HeroSection />
         <AboutSection cvUrl={about?.cv?.url} />

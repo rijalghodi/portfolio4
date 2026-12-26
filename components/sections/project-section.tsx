@@ -1,13 +1,10 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
-import Link from "next/link";
 
 import { reveal } from "@/components/ui/reveal";
 
 import { ProjectCard, ProjectGlimps } from "../elements/project-card";
-import { Button } from "../ui/button";
 import { StarHeading } from "./star-heading";
 
 export function ProjectSection({ projects }: { projects: ProjectGlimps[] }) {
@@ -21,21 +18,13 @@ export function ProjectSection({ projects }: { projects: ProjectGlimps[] }) {
           />
         </motion.div>
 
-        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <ul className="grid grid-cols-1 gap-6">
           {projects.slice(0, 4).map((project, i) => (
             <li key={i}>
               <ProjectCard {...project} titleTag="h3" />
             </li>
           ))}
         </ul>
-
-        <motion.div {...reveal(400)} className="flex justify-center mt-8">
-          <Button variant="outline" radius="full" asChild>
-            <Link href="/projects">
-              All Projects <ArrowRight />
-            </Link>
-          </Button>
-        </motion.div>
       </div>
     </section>
   );

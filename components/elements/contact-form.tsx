@@ -118,7 +118,7 @@ export function ContactForm({
                 name="name"
                 render={({ field }) => (
                   <FormItem className="col-span-2 md:col-span-1">
-                    <FormLabel>Name</FormLabel>
+                    <FormLabel>Your Name</FormLabel>
                     <FormControl>
                       <Input type="text" placeholder="Your name" className="w-full" {...field} />
                     </FormControl>
@@ -131,7 +131,7 @@ export function ContactForm({
                 name="email"
                 render={({ field }) => (
                   <FormItem className="col-span-2 md:col-span-1">
-                    <FormLabel>Email</FormLabel>
+                    <FormLabel>Your Email</FormLabel>
                     <FormControl>
                       <Input type="email" placeholder="Your email" className="w-full" {...field} />
                     </FormControl>

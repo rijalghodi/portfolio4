@@ -30,7 +30,7 @@ const MENUS: Menu[] = [
   },
   {
     title: "About Me",
-    link: "#",
+    link: "#about",
   },
   {
     title: "Github",

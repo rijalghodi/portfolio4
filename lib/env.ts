@@ -7,9 +7,6 @@ export const env = createEnv({
    * isn't built with invalid env vars.
    */
   server: {
-    //   NEXTAUTH_JWT_SECRET: z.string().min(32, 'Minimum 32 char for JWT Secret'),
-    //   NEXTAUTH_SECRET: z.string().min(32, 'Minimum 32 char for Auth Secret'),
-    //   NEXTAUTH_URL: z.string().url(),
     REVALIDATE_SECRET: z.string(),
   },
 
@@ -19,7 +16,6 @@ export const env = createEnv({
    * `NEXT_PUBLIC_`.
    */
   client: {
-    // NEXT_PUBLIC_CLIENTVAR: z.string(),
     NEXT_PUBLIC_SANITY_PROJECT_ID: z.string(),
     NEXT_PUBLIC_SANITY_DATASET: z.string(),
     NEXT_PUBLIC_SITE_URL: z.string().url(),
@@ -31,9 +27,6 @@ export const env = createEnv({
    * middlewares) or client-side so we need to destruct manually.
    */
   runtimeEnv: {
-    // NEXTAUTH_JWT_SECRET: process.env.NEXTAUTH_JWT_SECRET,
-    // NEXTAUTH_SECRET: process.env.NEXTAUTH_SECRET,
-    // NEXTAUTH_URL: process.env.NEXTAUTH_URL,
     NEXT_PUBLIC_SANITY_PROJECT_ID: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
     NEXT_PUBLIC_SANITY_DATASET: process.env.NEXT_PUBLIC_SANITY_DATASET,
     NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,

@@ -57,7 +57,39 @@ before trusting those results. Note that SVGs here are imported as React compone
 
 ## Architecture
 
-Next.js 16 App Router portfolio for rijalghodi.com, on React 19 and bundled by Turbopack. All content comes from **Sanity CMS**; this repo contains no Sanity Studio or schema (see the `archive-sanity-coupled` remote branch for the previously coupled setup).
+Next.js 16 App Router portfolio for rijalghodi.com, on React 19 and bundled by Turbopack. All
+content comes from **Sanity CMS**.
+
+### The `studio/` workspace
+
+The Sanity Studio lives in `studio/`, a separate pnpm workspace package (`pnpm-workspace.yaml`),
+not in the Next app. It was embedded at a `/sanity` route until May 2025 and then cut out -- see
+the `archive-sanity-coupled` branch -- because `sanity` v3 peered React 18 and blocked the
+Next 16 / React 19 upgrade. That constraint is gone (v4+ accepts React 19), but the split is worth
+keeping for a different reason: `next-sanity` v11 peers `sanity@^4 || ^5`, while the current
+`@sanity/code-input` and `sanity-plugin-latex-input` need `sanity@^6 || ^7`. Because the Studio
+never imports `next-sanity`, it runs sanity 7 while the app keeps its v11 pin. Re-embedding would
+force those two to agree.
+
+Run it with `pnpm studio:dev`, `pnpm studio:build`, `pnpm studio:validate`, `pnpm studio:deploy`
+(publishes to `<SANITY_STUDIO_HOST>.sanity.studio`).
+
+Three things the workspace required, each easy to regress:
+
+- `.gitignore` had `/node_modules`, which is **rooted** and so never matched
+  `studio/node_modules`. It is now `node_modules`.
+- `.oxlintrc.json` ignores `studio/**`. Without it `pnpm lint` walks `studio/node_modules` and
+  reports ~24k warnings; `denyWarnings` then fails the command.
+- The root `tsconfig.json` excludes `studio`, so the app's type graph does not depend on the
+  Studio's dependencies resolving.
+
+On Vercel, a plain `pnpm install` at the repo root installs the Studio's dependencies too. Set the
+install command to `pnpm install --filter portfolio4-rijalghodi...` to skip them.
+
+Studio env vars are `SANITY_STUDIO_*` (only that prefix reaches the Studio bundle) in
+`studio/.env`, mirroring the root `NEXT_PUBLIC_SANITY_*` values. **The schema and the GROQ in
+`lib/sanity/sanity-utils.ts` are a matched pair** -- a field renamed on one side fails silently on
+the other, since Sanity just returns `null`. Change both in the same commit.
 
 ### Content pipeline
 

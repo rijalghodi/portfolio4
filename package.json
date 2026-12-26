@@ -11,7 +11,12 @@
     "lint": "oxlint",
     "lint:fix": "oxlint --fix && oxfmt",
     "typecheck": "tsc --noEmit --incremental false",
-    "format:check": "oxfmt --check"
+    "format:check": "oxfmt --check",
+    "studio:login": "pnpm --filter portfolio4-studio run login",
+    "studio:dev": "pnpm --filter portfolio4-studio run dev",
+    "studio:build": "pnpm --filter portfolio4-studio run build",
+    "studio:deploy": "pnpm --filter portfolio4-studio run deploy",
+    "studio:validate": "pnpm --filter portfolio4-studio run schema:validate"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.0.1",

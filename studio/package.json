@@ -1,0 +1,26 @@
+{
+  "name": "portfolio4-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sanity Studio for rijalghodi.dev. Deployed separately from the Next app.",
+  "scripts": {
+    "login": "sanity login",
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "typecheck": "tsc --noEmit",
+    "schema:validate": "sanity schema validate"
+  },
+  "dependencies": {
+    "@sanity/code-input": "^8.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.1.0",
+    "sanity-plugin-latex-input": "^4.0.3",
+    "styled-components": "^6.7.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "typescript": "^5.7.2"
+  }
+}

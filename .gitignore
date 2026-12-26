@@ -1,7 +1,7 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
-/node_modules
+node_modules
 /.pnp
 .pnp.js
 .yarn/install-state.gz
@@ -42,3 +42,7 @@ robot.txt
 sitemap*.xml
 
 dist/
+
+# sanity studio build output
+studio/dist
+.sanity

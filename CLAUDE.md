@@ -107,7 +107,7 @@ All pages live in the `(with-layout)` route group, which supplies `Header` / `Fo
 
 ### Component layers
 
-- `components/ui/` — shadcn/ui primitives (configured in `components.json`, icon library `lucide`) _mixed with_ bespoke visual-effect components (`spotlight*`, `meteors`, `shooting-stars`, `stars-background`, `sparkles`, `glowing-effect`, `moving-border`, `north-star`). Treat the effect components as app-owned; `pnpm dlx shadcn add` will not touch them but they sit in the same folder.
+- `components/ui/` — shadcn/ui primitives (configured in `components.json`, icon library `lucide`; Radix primitives come from the single `radix-ui` package, not per-primitive `@radix-ui/react-*` ones — note `Slot` is a namespace there, so it is `Slot.Root`) _mixed with_ bespoke visual-effect components (`spotlight*`, `meteors`, `shooting-stars`, `stars-background`, `sparkles`, `glowing-effect`, `moving-border`, `north-star`). Treat the effect components as app-owned; `pnpm dlx shadcn add` will not touch them but they sit in the same folder.
 - `components/elements/` — composed, app-specific pieces (header, footer, cards, contact form).
 - `components/sections/` — full homepage sections, each taking already-mapped camelCase props.
 
@@ -115,7 +115,28 @@ All pages live in the `(with-layout)` route group, which supplies `Header` / `Fo
 
 ### Styling
 
-Tailwind 3 with CSS variables in `app/globals.css`. The palette extends the usual shadcn tokens with `silent` and `primary-hover` / `muted-hover` / `silent-hover` variants. Dark mode is effectively forced — `<html data-theme="dark">` and `<body class="dark">` are hardcoded in the root layout, and `contexts/theme-context.tsx` keeps a `toggleTheme` that mutates the DOM directly but persists nothing (its localStorage logic is commented out as deprecated). `next-themes` is installed but unused. Don't assume light mode works.
+Tailwind **4**, configured entirely in `app/globals.css` — there is no `tailwind.config.ts`, and
+`components.json` points `tailwind.config` at `""`. Don't recreate the config file; v4 reads the
+theme from CSS and auto-detects content, so the old `content.files` globs are gone too.
+
+The file's order matters:
+
+- `@import "tailwindcss"` replaces the three `@tailwind` directives.
+- `@import "tw-animate-css"` replaces the `tailwindcss-animate` plugin, which was a v3-only
+  `plugins: []` entry. It supplies `animate-in` / `animate-out` / `fade-*` / `zoom-*` /
+  `slide-in-from-*`, all of which the shadcn primitives use.
+- `@custom-variant dark (&:is(.dark *))` reproduces v3's `darkMode: ["class"]`, which generated
+  `.dark &` — an **ancestor** carrying `.dark`, not the element itself.
+- `@theme inline { … }` holds what was `theme.extend`. `inline` makes each utility emit the value
+  directly (`background-color: hsl(var(--background))`) rather than via another generated variable,
+  so the `:root` / `.dark` blocks below keep overriding per element. Colors are `--color-*`,
+  radii `--radius-*`, the `xs` screen is `--breakpoint-xs`, animations are `--animate-*`, and the
+  `@keyframes` are nested in the same block.
+
+`theme.extend.backgroundImage` (`bg-dark-image-gradient`) was dropped rather than migrated: v4 has
+no `backgroundImage` theme namespace, it would need an `@utility` block, and nothing referenced it.
+
+The palette extends the usual shadcn tokens with `silent` and `primary-hover` / `muted-hover` / `silent-hover` variants. Dark mode is effectively forced — `<html data-theme="dark">` and `<body class="dark">` are hardcoded in the root layout, and `contexts/theme-context.tsx` keeps a `toggleTheme` that mutates the DOM directly but persists nothing (its localStorage logic is commented out as deprecated). `next-themes` is installed but unused. Don't assume light mode works.
 
 SVG imports are compiled to React components by `@svgr/webpack`, registered under
 `turbopack.rules` in `next.config.mjs`. Next 16 fails the build outright if a `webpack()` hook is

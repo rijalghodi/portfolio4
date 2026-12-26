@@ -128,13 +128,26 @@ The file's order matters:
 - `@custom-variant dark (&:is(.dark *))` reproduces v3's `darkMode: ["class"]`, which generated
   `.dark &` — an **ancestor** carrying `.dark`, not the element itself.
 - `@theme inline { … }` holds what was `theme.extend`. `inline` makes each utility emit the value
-  directly (`background-color: hsl(var(--background))`) rather than via another generated variable,
+  directly (`background-color: var(--background)`) rather than via another generated variable,
   so the `:root` / `.dark` blocks below keep overriding per element. Colors are `--color-*`,
   radii `--radius-*`, the `xs` screen is `--breakpoint-xs`, animations are `--animate-*`, and the
   `@keyframes` are nested in the same block.
 
 `theme.extend.backgroundImage` (`bg-dark-image-gradient`) was dropped rather than migrated: v4 has
 no `backgroundImage` theme namespace, it would need an `@utility` block, and nothing referenced it.
+
+The `:root` / `.dark` custom properties hold **complete colors** (`--background: hsl(212 31% 12%)`),
+not the bare HSL channel triplets v3 used. The triplet form existed so v3 could substitute
+`<alpha-value>` into `hsl(var(--x) / <alpha-value>)`; v4 implements opacity modifiers with
+`color-mix()` instead, which needs a resolved color, so the triplets bought nothing and diverged
+from shadcn's own v4 output. Consequences to remember:
+
+- Consume a token as bare `var(--border)`. Wrapping it (`hsl(var(--border))`) nests `hsl()` inside
+  `hsl()`, which is invalid — and CSS drops an invalid declaration **silently**, with no build
+  error. `components/ui/loader.module.css` and the scrollbar rules at the bottom of `globals.css`
+  are the hand-written consumers.
+- For hand-written alpha, use `color-mix(in oklab, var(--primary) 10%, transparent)` or v4's
+  `--alpha(var(--primary) / 10%)`, not the old `/ 0.1` slash syntax.
 
 The palette extends the usual shadcn tokens with `silent` and `primary-hover` / `muted-hover` / `silent-hover` variants. Dark mode is effectively forced — `<html data-theme="dark">` and `<body class="dark">` are hardcoded in the root layout, and `contexts/theme-context.tsx` keeps a `toggleTheme` that mutates the DOM directly but persists nothing (its localStorage logic is commented out as deprecated). `next-themes` is installed but unused. Don't assume light mode works.
 

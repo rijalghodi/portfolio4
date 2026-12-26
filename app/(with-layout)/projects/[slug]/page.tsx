@@ -88,40 +88,63 @@ export default async function ProjectPage({ params }: ProjectProps) {
                 />
               </Reveal>
             )}
-            <Reveal as="h1" className="text-3xl sm:text-4xl font-medium leading-tight">
-              {project?.name}
-            </Reveal>
-            <Reveal as="p" delay={50} className="sm:text-lg">
-              {project?.description}
-            </Reveal>
-            <Reveal
-              delay={100}
-              className="flex justify-between flex-wrap-reverse gap-5 items-center"
-            >
-              {project?.technologies && project?.technologies.length > 0 && (
-                <div className="flex gap-2 flex-wrap items-center">
-                  {project?.technologies.map((tech) => (
-                    <div key={tech.name} className={badgeVariants({ variant: "outline" })}>
-                      {tech.icon_url && (
-                        <Image
-                          src={tech.icon_url}
-                          width={18}
-                          height={18}
-                          alt="tech icon"
-                          className="rounded-full overflow-clip object-fill"
-                        />
-                      )}
-                      <span className="text-muted-foreground text-xs font-semibold">
-                        {tech.name}
-                      </span>
+            {/* Title block and actions sit side by side from md up, stacked below it. */}
+            <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-8">
+              <div className="flex min-w-0 flex-col gap-5 md:flex-1">
+                <Reveal as="h1" className="text-3xl sm:text-4xl font-medium leading-tight">
+                  {project?.name}
+                </Reveal>
+                <Reveal as="p" delay={50} className="text-muted-foreground">
+                  {project?.description}
+                </Reveal>
+                <Reveal delay={100} className="space-y-4">
+                  {project?.technologies && project?.technologies.length > 0 && (
+                    <div className="flex gap-2 flex-wrap items-center">
+                      {project?.technologies.map((tech) => (
+                        <div key={tech.name} className={badgeVariants({ variant: "outline" })}>
+                          {tech.icon_url && (
+                            <Image
+                              src={tech.icon_url}
+                              width={18}
+                              height={18}
+                              alt="tech icon"
+                              className="rounded-full overflow-clip object-fill"
+                            />
+                          )}
+                          <span className="text-muted-foreground text-xs font-semibold">
+                            {tech.name}
+                          </span>
+                        </div>
+                      ))}
                     </div>
-                  ))}
-                </div>
-              )}
-              {project?.role && (
-                <div className="text-sm font-semibold font-mono uppercase">{project.role}</div>
-              )}
-            </Reveal>
+                  )}
+                  {project?.role && (
+                    <div className="text-sm font-semibold font-mono uppercase">{project.role}</div>
+                  )}
+                </Reveal>
+              </div>
+              <Reveal
+                delay={150}
+                className="flex shrink-0 items-center justify-center gap-2 md:justify-end"
+              >
+                {project?.demo_link && (
+                  <Button asChild variant="default" className="rounded-full">
+                    <Link href={project?.demo_link} target="_blank">
+                      <ExternalLink size={16} />
+                      See Demo
+                    </Link>
+                  </Button>
+                )}
+                {project?.source_link && (
+                  <Button asChild variant="outline" className="rounded-full">
+                    <Link href={project?.source_link} target="_blank">
+                      <IconGithub className="size-4" />
+                      Source Code
+                    </Link>
+                  </Button>
+                )}
+              </Reveal>
+            </div>
           </header>
           {/* Gallery */}
           {project?.previews && (
@@ -136,24 +159,6 @@ export default async function ProjectPage({ params }: ProjectProps) {
               />
             </Reveal>
           )}
-          <Reveal delay={150} className="flex gap-2 items-center justify-center w-full">
-            {project?.demo_link && (
-              <Button asChild variant="default" className="rounded-full">
-                <Link href={project?.demo_link} target="_blank">
-                  <ExternalLink size={16} />
-                  See Demo
-                </Link>
-              </Button>
-            )}
-            {project?.source_link && (
-              <Button asChild variant="outline" className="rounded-full">
-                <Link href={project?.source_link} target="_blank">
-                  <IconGithub className="size-4" />
-                  Source Code
-                </Link>
-              </Button>
-            )}
-          </Reveal>
           <Reveal delay={200} className="article max-w-screen-md">
             <PortableTextRenderer value={project?.content} />
           </Reveal>

@@ -75,17 +75,31 @@ Conventions in that file worth preserving:
 
 Pages are static by default. **Every `export const revalidate` is currently commented out** (search for `// export const revalidate = 7 * 24 * 60 * 60`) — there is no time-based ISR, so content refreshes only on redeploy or manual revalidation. Don't assume stale content is a bug before checking this.
 
-Manual revalidation is the owner-only path:
+On-demand revalidation is a single route, `POST /api/revalidate`, guarded by a shared
+`REVALIDATE_SECRET` sent either as `?secret=` or as an `x-revalidate-secret` header. With no
+`path` it calls `revalidatePath("/", "layout")`, which invalidates every route under the root
+layout — one Sanity document can surface on the home page, a listing and a detail route at once,
+so whole-site is the right default. A `?path=` plus `?type=` narrows it; `type` is mandatory for a
+dynamic segment, and the path must then include the route group
+(`/(with-layout)/projects/[slug]`).
 
-1. `POST /api/login` with the shared `AUTH_PASSWORD` → signs a 7-day JWT, sets the `rijalghodi.dev.token` cookie (LRU-based rate limit of 10 requests per IP per 5 min).
-2. `components/elements/revalidate-affix.tsx` renders a floating Revalidate button, but only when that cookie is readable client-side. It's mounted globally in `app/(with-layout)/layout.tsx`.
-3. `POST /api/revalidate` verifies the JWT and calls `revalidatePath(path)` for the submitted path.
+It is wired to a **Sanity webhook** (API → Webhooks) so publishing refreshes the site with no
+redeploy. The same route is callable by hand:
 
-This is a single-user auth scheme, not real multi-user auth: there is no middleware, and `/dashboard` is a client component whose only content is a logout button. The cookie is intentionally non-`HttpOnly` so the affix can detect it.
+```bash
+curl -X POST "https://rijalghodi.dev/api/revalidate?secret=$REVALIDATE_SECRET"
+```
+
+The previous scheme — `/api/login` + `/api/logout`, a 7-day JWT in the non-`HttpOnly`
+`rijalghodi.dev.token` cookie, a `/login` page, a `/dashboard` logout button, and the
+`RevalidateAffix` floating button — was removed. It was a static shared secret dressed up as a
+session, its per-instance LRU rate limiter throttled nothing on serverless, and the logout route
+cleared the wrong cookie name. Don't reintroduce it; a secret on the endpoint is the whole of what
+a one-person site needs.
 
 ### Route structure
 
-All pages live in the `(with-layout)` route group, which supplies `Header` / `Footer` / `RevalidateAffix` and the page padding. `app/layout.tsx` holds fonts, Google Analytics, and the provider stack: `ThemeProvider` → `ReactQueryProvider` → `ContactFormProvider`, plus `Toaster`.
+All pages live in the `(with-layout)` route group, which supplies `Header` / `Footer` and the page padding. `app/layout.tsx` holds fonts, Google Analytics, and the provider stack: `ThemeProvider` → `ReactQueryProvider` → `ContactFormProvider`, plus `Toaster`.
 
 `[slug]` routes export `generateMetadata` that spreads `metadata` from `lib/brand.ts` and overrides title/description/OG image from the fetched document. There is no `generateStaticParams` anywhere — dynamic routes render on first request and are then cached.
 
@@ -111,7 +125,7 @@ rendering a page that uses the header or footer logo.
 
 ## Environment variables
 
-`lib/env.ts` (`@t3-oss/env-nextjs` + Zod) validates: `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_GA_ID`, `AUTH_PASSWORD`, `JWT_SECRET`.
+`lib/env.ts` (`@t3-oss/env-nextjs` + Zod) validates: `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_GA_ID`, `REVALIDATE_SECRET`.
 
 `EMAIL_NAME` and `EMAIL_PASS` (Gmail SMTP for `/api/contact`) are read straight from `process.env` and are **not** in the schema — a missing value fails at runtime on form submit rather than at build. Add new variables to `lib/env.ts`, both the schema and `runtimeEnv`.
 
@@ -161,7 +175,9 @@ Spinners use `LoaderCircle`. Lucide still exports `Loader2` as a deprecated alia
 glyph; prefer the canonical name.
 
 Deliberately removed as unused — do not reinstall without a call site: `typed.js`, `axios`,
-`styled-components`, `@react-three/fiber` (its v8 peer range `>=18 <19` also blocked React 19).
+`styled-components`, `@react-three/fiber` (its v8 peer range `>=18 <19` also blocked React 19),
+and `jsonwebtoken` / `lru-cache` / `js-cookie` (plus their `@types`), which went with the login
+scheme described under Rendering and revalidation.
 
 These majors are available but intentionally not taken, each carrying its own breaking changes:
 `motion` 15, `@portabletext/react` 8, `sonner` 2, `@tsparticles/*` 4, `react-syntax-highlighter` 16.

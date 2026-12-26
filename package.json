@@ -36,9 +36,6 @@
     "clsx": "^2.1.1",
     "embla-carousel-autoplay": "^8.5.1",
     "embla-carousel-react": "^8.5.1",
-    "js-cookie": "^3.0.5",
-    "jsonwebtoken": "^9.0.2",
-    "lru-cache": "^11.0.2",
     "lucide-react": "^1.96.0",
     "motion": "^12.10.5",
     "next": "^16.5.3",
@@ -59,8 +56,6 @@
   },
   "devDependencies": {
     "@types/canvas-confetti": "^1.9.0",
-    "@types/js-cookie": "^3.0.6",
-    "@types/jsonwebtoken": "^9.0.7",
     "@types/node": "^22.10.5",
     "@types/nodemailer": "^6.4.17",
     "@types/react": "^19.3.4",

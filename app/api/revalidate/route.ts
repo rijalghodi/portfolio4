@@ -1,72 +1,43 @@
-"use server";
-
-import jwt from "jsonwebtoken";
 import { revalidatePath } from "next/cache";
-import { NextRequest } from "next/server";
-
-const JWT_SECRET = process.env.JWT_SECRET;
-
-if (!JWT_SECRET) {
-  throw new Error("JWT_SECRET is not defined in the environment variables");
-}
+import { NextRequest, NextResponse } from "next/server";
 
 /**
- * Retrieves and decodes the token from cookies.
- * @param req - The Next.js API request object
- * @returns The decoded JWT payload if valid, otherwise throws an error
+ * On-demand cache invalidation.
+ *
+ * Wired to a Sanity webhook (API → Webhooks) so published content goes live
+ * without a redeploy, and callable by hand with curl:
+ *
+ *   curl -X POST "https://rijalghodi.dev/api/revalidate?secret=$REVALIDATE_SECRET"
+ *
+ * The secret may be sent as `?secret=` or as an `x-revalidate-secret` header.
+ * Prefer the header for the webhook — a query string lands in access logs.
+ *
+ * With no `path`, the whole site is invalidated: a single Sanity document can
+ * surface on the home page, a listing and a detail route at once, so targeting
+ * one path would leave the others stale.
+ *
+ * `type` is required when `path` holds a dynamic segment, and must then be the
+ * route file path including the route group, e.g.
+ *   ?path=/(with-layout)/projects/[slug]&type=layout
  */
-async function getAndVerifyToken(req: NextRequest) {
-  const cookies = await req.cookies;
-  const token = cookies.get("rijalghodi.dev.token")?.value;
-
-  if (!token) {
-    throw new Error("Token not found");
-  }
-
-  return jwt.verify(token, JWT_SECRET as string);
-}
-
-/**
- * Validates the request method and throws an error if not POST.
- * @param req - The Next.js API request object
- */
-function validateRequestMethod(req: NextRequest) {
-  if (req.method !== "POST") {
-    throw new Error("Method not allowed");
-  }
-}
-
-/**
- * Revalidates the specified path.
- * @param path - The path to revalidate
- */
-function revalidate(path: string) {
-  if (!path) {
-    throw new Error("Path is required");
-  }
-
-  revalidatePath(path);
-}
-
 export async function POST(req: NextRequest) {
-  try {
-    validateRequestMethod(req);
+  const secret = process.env.REVALIDATE_SECRET;
 
-    await getAndVerifyToken(req);
-
-    const body = await req.json();
-    const { path } = body;
-
-    revalidate(path);
-
-    return new Response(JSON.stringify({ message: `Revalidated ${path}` }), {
-      status: 200,
-      headers: { "Content-Type": "application/json" },
-    });
-  } catch (error: any) {
-    return new Response(JSON.stringify({ message: error.message || "An error occurred" }), {
-      status: 400,
-      headers: { "Content-Type": "application/json" },
-    });
+  if (!secret) {
+    return NextResponse.json({ message: "REVALIDATE_SECRET is not configured" }, { status: 500 });
   }
+
+  const { searchParams } = new URL(req.url);
+  const provided = req.headers.get("x-revalidate-secret") ?? searchParams.get("secret");
+
+  if (provided !== secret) {
+    return NextResponse.json({ message: "Invalid secret" }, { status: 401 });
+  }
+
+  const path = searchParams.get("path") ?? "/";
+  const type = searchParams.get("type") === "page" ? "page" : "layout";
+
+  revalidatePath(path, type);
+
+  return NextResponse.json({ revalidated: true, path, type, now: Date.now() });
 }

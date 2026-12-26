@@ -24,6 +24,7 @@ import { Button } from "../ui/button";
 import { Drawer, DrawerClose, DrawerContent, DrawerHeader, DrawerTitle } from "../ui/drawer";
 import { Input } from "../ui/input";
 import { Textarea } from "../ui/textarea";
+import { SocialLinks } from "./social-links";
 
 const contactFormSchema = z.object({
   name: z.string({ required_error: "Name is required" }).min(1, "Name is required"),
@@ -64,7 +65,6 @@ export function ContactForm({
     onSuccess: () => {
       form.reset();
       setSubmitError(null);
-      onOpenChange(false);
       toast.success("Message sent!", {
         description: "Thank you for reaching out. I'll get back to you as soon as possible.",
         duration: 15000,
@@ -182,12 +182,15 @@ export function ContactForm({
               </div>
             </form>
           </Form>
-          <p className="col-span-2 text-sm text-muted-foreground text-center">
-            Or kindly send an email to{" "}
-            <a className="hover:underline underline-offset-2" href={`mailto:${contactEmail}`}>
-              {contactEmail}
-            </a>
-          </p>
+          <div className="flex flex-col items-center gap-3">
+            <p className="text-sm text-muted-foreground text-center">
+              Or kindly send an email to{" "}
+              <a className="hover:underline underline-offset-2" href={`mailto:${contactEmail}`}>
+                {contactEmail}
+              </a>
+            </p>
+            <SocialLinks />
+          </div>
         </div>
       </DrawerContent>
     </Drawer>

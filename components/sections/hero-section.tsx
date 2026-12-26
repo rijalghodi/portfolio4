@@ -13,8 +13,30 @@ import { SocialLinks } from "../elements/social-links";
 import { Button } from "../ui/button";
 import { CopyButton } from "../ui/copy-button";
 
-export function HeroSection() {
+const DEFAULT_TITLE = "Full-stack Developer";
+const DEFAULT_DESCRIPTION =
+  "4+ years of experience building modern React applications with strong backend foundations.";
+
+type HeroSectionProps = {
+  title?: string;
+  description?: string;
+};
+
+/**
+ * The hero sets the last word of the title apart: on large screens it moves to
+ * its own right-aligned line below the Projects button, and on small screens it
+ * stays inline in the h1. Splitting on the final space reproduces the original
+ * "Full-stack" / "Developer" layout for any title without needing a delimiter.
+ */
+function splitTitle(title: string) {
+  const words = title.trim().split(/\s+/);
+  if (words.length < 2) return { lead: title.trim(), tail: "" };
+  return { lead: words.slice(0, -1).join(" "), tail: words[words.length - 1] };
+}
+
+export function HeroSection({ title, description }: HeroSectionProps) {
   const { open } = useContactMe();
+  const { lead, tail } = splitTitle(title?.trim() || DEFAULT_TITLE);
 
   return (
     <section id="intro" className="relative pt-20 pb-24 sm:py-24 flex items-center">
@@ -24,7 +46,7 @@ export function HeroSection() {
             <div className="flex gap-8 flex-col lg:flex-row lg:items-end lg:gap-10">
               <motion.div {...reveal(0)}>
                 <h1 className="font-mono mt-4 md:mt-2 text-5xl sm:text-6xl sm:text-start lg:text-8xl font-semibold tracking-tight !leading-snug">
-                  Full-stack <span className="inline lg:hidden">Developer</span>
+                  {lead} {tail && <span className="inline lg:hidden">{tail}</span>}
                 </h1>
               </motion.div>
               <motion.div {...reveal(100)}>
@@ -49,15 +71,16 @@ export function HeroSection() {
             <div className="flex gap-3 items-start">
               <motion.div {...reveal(200)}>
                 <p className="text-lg sm:text-xl py-4 text-foreground !leading-relaxed text-wrap-balance break-words">
-                  4+ years of experience building modern React applications with strong backend
-                  foundations.
+                  {description?.trim() || DEFAULT_DESCRIPTION}
                 </p>
               </motion.div>
-              <motion.div {...reveal(250)}>
-                <span className="font-mono mt-4 md:mt-2 hidden lg:block text-4xl sm:text-6xl lg:text-8xl md:font-semibold tracking-tight text-end">
-                  Developer
-                </span>
-              </motion.div>
+              {tail && (
+                <motion.div {...reveal(250)}>
+                  <span className="font-mono mt-4 md:mt-2 hidden lg:block text-4xl sm:text-6xl lg:text-8xl md:font-semibold tracking-tight text-end">
+                    {tail}
+                  </span>
+                </motion.div>
+              )}
             </div>
           </div>
 

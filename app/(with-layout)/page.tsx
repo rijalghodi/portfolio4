@@ -16,8 +16,8 @@ export default async function Home() {
   return (
     <>
       <div className="relative">
-        <HeroSection />
-        <AboutSection cvUrl={about?.cv?.url} />
+        <HeroSection title={about?.hero_title} description={about?.hero_description} />
+        <AboutSection cvUrl={about?.cv?.url} aboutShort={about?.about_short} stats={about?.stats} />
         <TechSection />
         <ProjectSection
           projects={projects.map((project) => ({

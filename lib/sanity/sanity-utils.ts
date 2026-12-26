@@ -138,6 +138,10 @@ export const getLatestPinnedAbout = async (): Promise<IAbout> => {
       _createdAt,
       pinned,
       date,
+      "hero_title": heroTitle,
+      "hero_description": heroDescription,
+      "about_short": aboutShort,
+      stats,
       "cv": {
         "url": cv.asset->url,
         "size": cv.asset->size,

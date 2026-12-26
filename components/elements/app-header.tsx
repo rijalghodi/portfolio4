@@ -12,6 +12,7 @@ import LogoLight from "@/public/logo-light.svg";
 
 import { Button } from "../ui/button";
 import { Drawer, DrawerClose, DrawerContent, DrawerTrigger } from "../ui/drawer";
+import { ThemeSwitcher } from "../ui/theme-switcher";
 import { useContactMe } from "./contact-form-context";
 
 type Menu = {
@@ -138,7 +139,7 @@ export function Header() {
               Contact Me
             </Button>
           </div>
-          {/* <ThemeSwitcher /> */}
+          <ThemeSwitcher />
           <div className="block md:hidden">
             <Drawer>
               <DrawerTrigger asChild>

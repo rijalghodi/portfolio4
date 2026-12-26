@@ -5,6 +5,25 @@
    with .dark, not the element itself. */
 @custom-variant dark (&:is(.dark *));
 
+/* Theme switch: a circular reveal driven from `contexts/theme-context.tsx`.
+   The default root cross-fade would dissolve both snapshots at once, so it is
+   turned off and the incoming one is clipped by an expanding circle instead.
+   Explicit z-index keeps the new snapshot above the old, which stays at full
+   size underneath -- that is what preserves the previous theme outside the
+   circle. `mix-blend-mode: normal` stops the two from blending mid-sweep,
+   which is what otherwise reads as a flicker. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 0;
+}
+::view-transition-new(root) {
+  z-index: 1;
+}
+
 /* Was `theme.extend` in tailwind.config.ts. `inline` makes utilities emit the
    value directly, so the :root / .dark overrides below still resolve per element. */
 @theme inline {

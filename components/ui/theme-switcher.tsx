@@ -1,11 +1,12 @@
+"use client";
+
 import { Moon, Sun } from "lucide-react";
-// ThemeSwitcher.js
 
 import { useTheme } from "@/contexts/theme-context";
 
 import { Button } from "./button";
 
-function ThemeSwitcher() {
+export function ThemeSwitcher() {
   const { theme, toggleTheme } = useTheme();
 
   return (
@@ -14,11 +15,13 @@ function ThemeSwitcher() {
       title="Switch Theme"
       variant="ghost"
       size="icon-lg"
-      onClick={toggleTheme}
+      onClick={(e) => {
+        // The reveal expands from the middle of this button.
+        const { left, top, width, height } = e.currentTarget.getBoundingClientRect();
+        toggleTheme({ x: left + width / 2, y: top + height / 2 });
+      }}
     >
       {theme === "light" ? <Moon /> : <Sun />}
     </Button>
   );
 }
-
-export default ThemeSwitcher;

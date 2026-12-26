@@ -11,6 +11,8 @@ export interface IProject {
   icon_url?: string; // URL to the icon image
   cover_image_url?: string; // URL to the cover image
   cover_image_alt?: string; // Optional, as "alt" might not always be provided
+  preview_image_url?: string; // First preview image, only returned by getProjects
+  preview_image_alt?: string;
   technologies?: ITechnology[]; // Array of technology strings
   date?: string; // ISO string format for date
   demo_link?: string; // URL to the demo

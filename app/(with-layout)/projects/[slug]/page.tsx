@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { IconGithub } from "@/components/ui/icon-github";
 import { PortableTextRenderer } from "@/components/ui/portable-text-renderer/portable-text-renderer";
 import { Reveal } from "@/components/ui/reveal";
+import { Spotlight } from "@/components/ui/spotlight-new";
 import { BRAND, metadata as brandMetadata } from "@/lib/brand";
 import { env } from "@/lib/env";
 import { getProjectBySlug } from "@/lib/sanity/sanity-utils";
@@ -66,9 +67,9 @@ export default async function ProjectPage({ params }: ProjectProps) {
 
   return (
     <>
-      {/* <div className="fixed inset-0 z-[0]">
+      <div className="absolute inset-0 z-0">
         <Spotlight />
-      </div> */}
+      </div>
       <div className="relative max-w-screen-lg mx-auto pt-2">
         <Button variant="ghost" size="default" radius="full" asChild>
           <Link href="/#projects">

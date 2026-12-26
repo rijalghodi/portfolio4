@@ -3,6 +3,7 @@ import { ExperienceSection } from "@/components/sections/experience-section";
 import { HeroSection } from "@/components/sections/hero-section";
 import { ProjectSection } from "@/components/sections/project-section";
 import { TechSection } from "@/components/sections/tech-section";
+import { Spotlight } from "@/components/ui/spotlight-new";
 import { getExpereinces, getLatestPinnedAbout, getProjects } from "@/lib/sanity/sanity-utils";
 import { IProject } from "@/types/project";
 
@@ -15,6 +16,9 @@ export default async function Home() {
 
   return (
     <>
+      <div className="absolute inset-0 z-0">
+        <Spotlight />
+      </div>
       <div className="relative">
         <HeroSection title={about?.hero_title} description={about?.hero_description} />
         <AboutSection cvUrl={about?.cv?.url} aboutShort={about?.about_short} stats={about?.stats} />
@@ -22,7 +26,10 @@ export default async function Home() {
         <ProjectSection
           projects={projects.map((project) => ({
             name: project.name,
-            coverImageUrl: project.cover_image_url,
+            previewImageUrl: project.preview_image_url ?? project.cover_image_url,
+            previewImageAlt: project.preview_image_url
+              ? project.preview_image_alt
+              : project.cover_image_alt,
             description: project.description,
             slug: project.slug,
             iconUrl: project.icon_url,

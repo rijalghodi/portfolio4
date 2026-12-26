@@ -26,13 +26,16 @@ export default async function Project() {
           </div>
           <Reveal as="ul" delay={100} className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {projects.map((project, i) => (
-              <li key={i}>
+              <li key={i} className="h-full">
                 <ProjectCard
                   name={project.name}
                   description={project.description}
                   slug={project.slug}
                   iconUrl={project.icon_url}
-                  coverImageUrl={project.cover_image_url}
+                  previewImageUrl={project.preview_image_url ?? project.cover_image_url}
+                  previewImageAlt={
+                    project.preview_image_url ? project.preview_image_alt : project.cover_image_alt
+                  }
                   role={project.role}
                   titleTag="h2"
                   technologies={project.technologies}

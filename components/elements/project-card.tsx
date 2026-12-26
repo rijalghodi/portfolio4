@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
@@ -38,12 +39,18 @@ export function ProjectCard({
       <div className="flex h-full flex-col-reverse justify-end @2xl:flex-row @2xl:justify-between">
         <div className="flex min-w-0 flex-1 flex-col justify-between gap-8 p-6 @2xl:p-8">
           <div className="space-y-2">
-            <AccessibleDiv
-              tag={titleTag}
-              className="text-2xl font-medium tracking-tight text-foreground @2xl:text-3xl"
-            >
-              {name}
-            </AccessibleDiv>
+            <div className="flex items-center gap-2">
+              <AccessibleDiv
+                tag={titleTag}
+                className="text-2xl font-medium tracking-tight text-foreground @2xl:text-3xl"
+              >
+                {name}
+              </AccessibleDiv>
+              {slug && (
+                // Slides in from the left on hover or focus. Always visible on touch screens, which can't hover.
+                <ArrowRight className="size-6 shrink-0 text-primary transition duration-300 ease-out [@media(hover:hover)]:[.group:not(:hover,:focus-visible)_&]:-translate-x-3 [@media(hover:hover)]:[.group:not(:hover,:focus-visible)_&]:opacity-0" />
+              )}
+            </div>
             {description && (
               <p className="text-base text-pretty text-muted-foreground">{description}</p>
             )}
@@ -62,7 +69,8 @@ export function ProjectCard({
         </div>
 
         {previewImageUrl && (
-          <div className="relative aspect-[1200/630] w-full shrink-0 bg-muted @2xl:w-[50%]">
+          // The mask fades the edge next to the text into the card: left when wide, bottom when narrow.
+          <div className="relative aspect-[1200/630] w-full shrink-0 [mask-image:linear-gradient(to_top,transparent,black_40%)] @2xl:w-[58%] @2xl:[mask-image:linear-gradient(to_right,transparent,black_50%)]">
             <Image
               src={previewImageUrl}
               alt={previewImageAlt ?? `${name} preview`}
@@ -70,6 +78,8 @@ export function ProjectCard({
               sizes="(min-width: 1024px) 594px, 100vw"
               className="object-cover object-top"
             />
+            {/* Tints the image with the page background, so it darkens or lightens with the theme. */}
+            <div className="absolute inset-0 bg-background opacity-50 transition-opacity duration-500 ease-out group-hover:opacity-10 group-focus-visible:opacity-10" />
           </div>
         )}
       </div>

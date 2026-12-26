@@ -19,10 +19,7 @@ export default async function Home() {
   const projects: IProject[] = await getProjects(0, 4);
   const articles: IArticle[] = await getArticles(0, 4);
   const about = await getLatestPinnedAbout();
-
   const experiences = await getExpereinces(1, 4);
-
-  console.log(projects);
 
   return (
     <>

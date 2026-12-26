@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
 
-import { useTheme } from "@/contexts/theme-context";
 import { contactGithubLink } from "@/data/contact";
 import { cn } from "@/lib/utils";
 
@@ -49,7 +48,6 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
 
   const pathname = usePathname();
-  const { theme } = useTheme();
   const { open } = useContactMe();
 
   const activeMenu = React.useMemo(() => {

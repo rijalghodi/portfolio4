@@ -28,7 +28,7 @@ export function CopyButton({
   useEffect(() => {
     if (copied && withConfetti && buttonRef.current) {
       const rect = buttonRef.current.getBoundingClientRect();
-      confetti({
+      void confetti({
         particleCount: 30, // fewer particles
         spread: 60, // narrow spread
         scalar: 0.6, // smaller size
@@ -42,7 +42,7 @@ export function CopyButton({
   }, [copied]);
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(value).then(() => {
+    void navigator.clipboard.writeText(value).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000); // Reset after 2 seconds
     });

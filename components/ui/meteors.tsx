@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 export const Meteors = ({ number, className }: { number?: number; className?: string }) => {
-  const meteors = new Array(number || 20).fill(true);
+  const meteors = Array.from({ length: number || 20 });
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
       {meteors.map((_, idx) => {

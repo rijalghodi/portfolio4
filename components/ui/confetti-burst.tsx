@@ -8,7 +8,7 @@ export default function ConfettiButton() {
   useEffect(() => {
     if (shouldBurst && buttonRef.current) {
       const rect = buttonRef.current.getBoundingClientRect();
-      confetti({
+      void confetti({
         particleCount: 30, // fewer particles
         spread: 60, // narrow spread
         scalar: 0.6, // smaller size

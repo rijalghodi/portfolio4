@@ -18,6 +18,8 @@ export const env = createEnv({
   client: {
     NEXT_PUBLIC_SANITY_PROJECT_ID: z.string(),
     NEXT_PUBLIC_SANITY_DATASET: z.string(),
+    /** Sanity API version: a `YYYY-MM-DD` snapshot, unrelated to the npm package version. */
+    NEXT_PUBLIC_SANITY_API_VERSION: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     NEXT_PUBLIC_SITE_URL: z.string().url(),
     NEXT_PUBLIC_GA_ID: z.string(),
   },
@@ -29,6 +31,7 @@ export const env = createEnv({
   runtimeEnv: {
     NEXT_PUBLIC_SANITY_PROJECT_ID: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
     NEXT_PUBLIC_SANITY_DATASET: process.env.NEXT_PUBLIC_SANITY_DATASET,
+    NEXT_PUBLIC_SANITY_API_VERSION: process.env.NEXT_PUBLIC_SANITY_API_VERSION,
     NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
     NEXT_PUBLIC_GA_ID: process.env.NEXT_PUBLIC_GA_ID,
     REVALIDATE_SECRET: process.env.REVALIDATE_SECRET,

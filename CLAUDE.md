@@ -125,11 +125,24 @@ rendering a page that uses the header or footer logo.
 
 ## Environment variables
 
-`lib/env.ts` (`@t3-oss/env-nextjs` + Zod) validates: `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_GA_ID`, `REVALIDATE_SECRET`.
+`lib/env.ts` (`@t3-oss/env-nextjs` + Zod) validates: `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `NEXT_PUBLIC_SANITY_API_VERSION`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_GA_ID`, `REVALIDATE_SECRET`.
 
 `EMAIL_NAME` and `EMAIL_PASS` (Gmail SMTP for `/api/contact`) are read straight from `process.env` and are **not** in the schema — a missing value fails at runtime on form submit rather than at build. Add new variables to `lib/env.ts`, both the schema and `runtimeEnv`.
 
 Sanity reads use `useCdn: false` (`lib/sanity/client-config.ts`), so every fetch hits the API directly.
+
+That file also sets two options that are easy to lose and whose absence fails quietly:
+
+- `apiVersion` (from `NEXT_PUBLIC_SANITY_API_VERSION`, currently `2024-11-27`) — Sanity's HTTP API
+  is versioned by **date**, independently of the `next-sanity` package version. Omit it and
+  `@sanity/client` defaults to `apiVersion: "1"`, building every request URL as `/v1`: the oldest
+  frozen API, predating the 2021 GROQ overhaul. Queries keep working, so the only symptom is a
+  deprecation warning in the dev log. `pt::text()`, `string::split()`, `array::unique()` and the
+  `perspective` option below all need `2021-03-25` or later. Bump the date deliberately and
+  re-check the pages; it is not meant to track "latest".
+- `perspective: "published"` — the dataset is public and no GROQ query in `sanity-utils.ts`
+  filters drafts, so without this an unpublished draft is served on the live site next to its
+  published version. Requires `apiVersion` to be set.
 
 ## Dependency notes
 

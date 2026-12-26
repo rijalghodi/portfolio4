@@ -8,6 +8,8 @@ export const env = createEnv({
    */
   server: {
     REVALIDATE_SECRET: z.string(),
+    EMAIL_NAME: z.string(),
+    EMAIL_PASS: z.string(),
   },
 
   /**
@@ -29,12 +31,14 @@ export const env = createEnv({
    * middlewares) or client-side so we need to destruct manually.
    */
   runtimeEnv: {
+    REVALIDATE_SECRET: process.env.REVALIDATE_SECRET,
+    EMAIL_NAME: process.env.EMAIL_NAME,
+    EMAIL_PASS: process.env.EMAIL_PASS,
     NEXT_PUBLIC_SANITY_PROJECT_ID: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
     NEXT_PUBLIC_SANITY_DATASET: process.env.NEXT_PUBLIC_SANITY_DATASET,
     NEXT_PUBLIC_SANITY_API_VERSION: process.env.NEXT_PUBLIC_SANITY_API_VERSION,
     NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
     NEXT_PUBLIC_GA_ID: process.env.NEXT_PUBLIC_GA_ID,
-    REVALIDATE_SECRET: process.env.REVALIDATE_SECRET,
   },
   /**
    * Run `build` or `dev` with `SKIP_ENV_VALIDATION` to skip env validation. This is especially

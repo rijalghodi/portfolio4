@@ -1,10 +1,13 @@
 import { Metadata } from "next";
 
+import { env } from "./env";
+
 export const BRAND = {
+  SITE_URL: env.NEXT_PUBLIC_SITE_URL ?? "https://rijalghodi.com",
   AUTHOR: "Rijal Ghodi",
   EMAIL: "rijalghodi.dev@gmail.com",
   SITE_NAME: "Rijal Ghodi's Portfolio",
-  OG_IMAGE_URL: `${process.env.NEXT_PUBLIC_SITE_URL}/opengraph-image.png`,
+  OG_IMAGE_URL: `${env.NEXT_PUBLIC_SITE_URL}/opengraph-image.png`,
   SITE_DESCRIPTION:
     "Hello, I'm Rijal Ghodi 👋 I build software and artificial intelligence to benefit humanity. On this site, you can check out all the articles I've written or learn more about me.",
   KEYWORDS: [
@@ -27,15 +30,15 @@ export const BRAND = {
 export const metadata: Metadata = {
   title: {
     default: BRAND.SITE_NAME,
-    template: `%s | ${BRAND.AUTHOR} - Full-stack Developer`,
+    template: `%s | ${BRAND.AUTHOR} - Software Engineer`,
   },
   authors: [{ name: BRAND.AUTHOR, url: BRAND.EMAIL }],
   creator: BRAND.AUTHOR,
   applicationName: BRAND.SITE_NAME,
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://rijalghodi.dev"),
+  metadataBase: new URL(BRAND.SITE_URL),
   openGraph: {
     type: "website",
-    url: process.env.NEXT_PUBLIC_SITE_URL,
+    url: BRAND.SITE_URL,
     title: BRAND.SITE_NAME,
     description: BRAND.SITE_DESCRIPTION,
     siteName: BRAND.SITE_NAME,

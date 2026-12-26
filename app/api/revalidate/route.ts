@@ -1,13 +1,15 @@
 import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 
+import { env } from "@/lib/env";
+
 /**
  * On-demand cache invalidation.
  *
  * Wired to a Sanity webhook (API → Webhooks) so published content goes live
  * without a redeploy, and callable by hand with curl:
  *
- *   curl -X POST "https://rijalghodi.dev/api/revalidate?secret=$REVALIDATE_SECRET"
+ *   curl -X POST "https://rijalghodi.com/api/revalidate?secret=$REVALIDATE_SECRET"
  *
  * The secret may be sent as `?secret=` or as an `x-revalidate-secret` header.
  * Prefer the header for the webhook — a query string lands in access logs.
@@ -21,7 +23,7 @@ import { NextRequest, NextResponse } from "next/server";
  *   ?path=/(with-layout)/projects/[slug]&type=layout
  */
 export async function POST(req: NextRequest) {
-  const secret = process.env.REVALIDATE_SECRET;
+  const secret = env.REVALIDATE_SECRET;
 
   if (!secret) {
     return NextResponse.json({ message: "REVALIDATE_SECRET is not configured" }, { status: 500 });

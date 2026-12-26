@@ -11,6 +11,7 @@ import { IconGithub } from "@/components/ui/icon-github";
 import { PortableTextRenderer } from "@/components/ui/portable-text-renderer/portable-text-renderer";
 import { Reveal } from "@/components/ui/reveal";
 import { BRAND, metadata as brandMetadata } from "@/lib/brand";
+import { env } from "@/lib/env";
 import { getProjectBySlug } from "@/lib/sanity/sanity-utils";
 
 type Props = {
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: project?.description ?? BRAND.SITE_DESCRIPTION,
     openGraph: {
       ...brandMetadata.openGraph,
-      url: `${process.env.NEXT_PUBLIC_SITE_URL}/projects/${slug}`,
+      url: `${env.NEXT_PUBLIC_SITE_URL}/projects/${slug}`,
       title: `${project?.name ?? "Project"} | ${BRAND.SITE_NAME}`,
       description: project?.description ?? BRAND.SITE_DESCRIPTION,
       images: [project?.cover_image_url ?? BRAND.OG_IMAGE_URL],

@@ -57,7 +57,7 @@ before trusting those results. Note that SVGs here are imported as React compone
 
 ## Architecture
 
-Next.js 16 App Router portfolio for rijalghodi.dev, on React 19 and bundled by Turbopack. All content comes from **Sanity CMS**; this repo contains no Sanity Studio or schema (see the `archive-sanity-coupled` remote branch for the previously coupled setup).
+Next.js 16 App Router portfolio for rijalghodi.com, on React 19 and bundled by Turbopack. All content comes from **Sanity CMS**; this repo contains no Sanity Studio or schema (see the `archive-sanity-coupled` remote branch for the previously coupled setup).
 
 ### Content pipeline
 
@@ -87,11 +87,11 @@ It is wired to a **Sanity webhook** (API → Webhooks) so publishing refreshes t
 redeploy. The same route is callable by hand:
 
 ```bash
-curl -X POST "https://rijalghodi.dev/api/revalidate?secret=$REVALIDATE_SECRET"
+curl -X POST "https://rijalghodi.com/api/revalidate?secret=$REVALIDATE_SECRET"
 ```
 
 The previous scheme — `/api/login` + `/api/logout`, a 7-day JWT in the non-`HttpOnly`
-`rijalghodi.dev.token` cookie, a `/login` page, a `/dashboard` logout button, and the
+`rijalghodi.com.token` cookie, a `/login` page, a `/dashboard` logout button, and the
 `RevalidateAffix` floating button — was removed. It was a static shared secret dressed up as a
 session, its per-instance LRU rate limiter throttled nothing on serverless, and the logout route
 cleared the wrong cookie name. Don't reintroduce it; a secret on the endpoint is the whole of what

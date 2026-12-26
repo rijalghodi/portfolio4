@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { PortableTextRenderer } from "@/components/ui/portable-text-renderer/portable-text-renderer";
 import { Reveal } from "@/components/ui/reveal";
 import { BRAND, metadata as brandMetadata } from "@/lib/brand";
+import { env } from "@/lib/env";
 import { getArticleBySlug } from "@/lib/sanity/sanity-utils";
 
 type Props = {
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: article?.description ?? BRAND.SITE_DESCRIPTION,
     openGraph: {
       ...brandMetadata.openGraph,
-      url: `${process.env.NEXT_PUBLIC_SITE_URL}/articles/${slug}`,
+      url: `${env.NEXT_PUBLIC_SITE_URL}/articles/${slug}`,
       title: `${article?.title ?? "Article"} | ${BRAND.SITE_NAME}`,
       description: article?.description ?? BRAND.SITE_DESCRIPTION,
       images: [article?.cover_image_url ?? BRAND.OG_IMAGE_URL],

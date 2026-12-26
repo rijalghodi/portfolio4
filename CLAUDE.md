@@ -168,8 +168,6 @@ For a non-native host, wrap it with `motion.create` (see `MotionCard` in `experi
 server and client agree. Note `Timeline.Item` only destructures `{ children }`, so animation props
 passed to it are silently discarded.
 
-`@tsparticles/*` is used only by `components/ui/sparkles.tsx`.
-
 `next-sanity` is pinned to v11 because that is the lowest major supporting Next 16. v12+ exist but
 require `sanity` v5 and `@sanity/client` v7+ as peers. Only the client surface is imported here
 (`createClient`, `groq`, `ClientConfig`, `PortableTextBlock`, `FilteredResponseQueryOptions`) —
@@ -190,10 +188,11 @@ glyph; prefer the canonical name.
 Deliberately removed as unused — do not reinstall without a call site: `typed.js`, `axios`,
 `styled-components`, `@react-three/fiber` (its v8 peer range `>=18 <19` also blocked React 19),
 and `jsonwebtoken` / `lru-cache` / `js-cookie` (plus their `@types`), which went with the login
-scheme described under Rendering and revalidation.
+scheme described under Rendering and revalidation. `@tsparticles/engine` / `react` / `slim` went
+with `components/ui/sparkles.tsx`, the only thing that used them.
 
 These majors are available but intentionally not taken, each carrying its own breaking changes:
-`motion` 15, `@portabletext/react` 8, `sonner` 2, `@tsparticles/*` 4, `react-syntax-highlighter` 16.
+`motion` 15, `@portabletext/react` 8, `sonner` 2, `react-syntax-highlighter` 16.
 The installed versions all support React 19.
 
 ## AGENTS.md

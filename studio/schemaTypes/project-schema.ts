@@ -1,5 +1,37 @@
 import { SchemaTypeDefinition } from "sanity";
 
+/**
+ * Setting `languageAlternatives` replaces the plugin's own list, so its defaults are repeated here.
+ * The site draws `mermaid` blocks as diagrams (see `lib/mermaid.ts` in the app).
+ */
+const codeLanguages = [
+  { title: "Mermaid diagram", value: "mermaid", mode: "text" },
+  { title: "Batch file", value: "batchfile" },
+  { title: "C#", value: "csharp" },
+  { title: "CSS", value: "css" },
+  { title: "Go", value: "golang" },
+  { title: "GROQ", value: "groq" },
+  { title: "HTML", value: "html" },
+  { title: "Java", value: "java" },
+  { title: "JavaScript", value: "javascript" },
+  { title: "JSON", value: "json" },
+  { title: "JSX", value: "jsx" },
+  { title: "Markdown", value: "markdown" },
+  { title: "MySQL", value: "mysql" },
+  { title: "PHP", value: "php" },
+  { title: "Plain text", value: "text" },
+  { title: "Python", value: "python" },
+  { title: "Ruby", value: "ruby" },
+  { title: "SASS", value: "sass" },
+  { title: "SCSS", value: "scss" },
+  { title: "sh", value: "sh" },
+  { title: "SQL", value: "sql" },
+  { title: "TSX", value: "tsx" },
+  { title: "TypeScript", value: "typescript" },
+  { title: "XML", value: "xml" },
+  { title: "YAML", value: "yaml" },
+];
+
 export const project: SchemaTypeDefinition = {
   name: "project",
   title: "Projects",
@@ -142,9 +174,12 @@ export const project: SchemaTypeDefinition = {
           name: "code",
           title: "Code Block",
           type: "code",
+          description:
+            "Choose Mermaid to show an architecture diagram. The filename becomes its caption.",
           options: {
             withFilename: true, // optional
             highlightedLines: true, // optional
+            languageAlternatives: codeLanguages,
           },
         },
       ],

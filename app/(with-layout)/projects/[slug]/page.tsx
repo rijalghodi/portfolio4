@@ -13,6 +13,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { Spotlight } from "@/components/ui/spotlight-new";
 import { BRAND, metadata as brandMetadata } from "@/lib/brand";
 import { env } from "@/lib/env";
+import { renderDiagramBlocks } from "@/lib/mermaid";
 import { getProjectBySlug } from "@/lib/sanity/sanity-utils";
 
 type Props = {
@@ -64,6 +65,8 @@ export default async function ProjectPage({ params }: ProjectProps) {
   if (!project) {
     notFound();
   }
+
+  const content = await renderDiagramBlocks(project.content);
 
   return (
     <>
@@ -151,7 +154,7 @@ export default async function ProjectPage({ params }: ProjectProps) {
             </Reveal>
           )}
           <Reveal delay={200} className="article max-w-screen-md">
-            <PortableTextRenderer value={project?.content} />
+            <PortableTextRenderer value={content} />
           </Reveal>
         </article>
       </div>

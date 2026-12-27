@@ -20,6 +20,11 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^5.0.1",
+    "@mermaid-js/core": "13.0.0",
+    "@mermaid-js/diagram-architecture": "13.0.0",
+    "@mermaid-js/mermaid-base": "13.0.0",
+    "@mermaid-js/plugin-icons": "13.0.0",
+    "@mermaid-js/shared": "13.0.0",
     "@next/third-parties": "^16.5.3",
     "@portabletext/react": "^3.1.0",
     "@sanity/image-url": "^2.0.1",

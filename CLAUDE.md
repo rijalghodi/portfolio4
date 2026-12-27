@@ -101,6 +101,11 @@ Conventions in that file worth preserving:
 - Return types come from `types/*.ts` (`IProject`, `IArticle`, `IAbout`, `IExperience`).
 - Pagination is done with GROQ slice ranges interpolated into the query string (`[${start}...${end}]`), not Sanity params.
 - Portable Text `content[]` blocks expand `_type == "code"` to `{ language, code, filename, highlightedLines }`. Rendering lives in `components/ui/portable-text-renderer/`, with heading extraction for the table of contents in `outline.ts`.
+- Project pages draw `code` blocks whose language is `mermaid` as architecture diagrams.
+  `lib/mermaid.ts` renders them to SVG on the server, so no Mermaid code reaches visitors; keep it out
+  of client components. The block's filename is the caption. Only the `architecture` diagram type is
+  registered, and logos (`logo:<name>`) must exist in `data/diagram-icons.json`. The five
+  `@mermaid-js/*` packages must stay on the same exact version.
 - `urlFor()` wraps `@sanity/image-url`. Remote images are also whitelisted in `next.config.mjs` (`cdn.sanity.io`, `dev.to`).
 
 ### Rendering and revalidation

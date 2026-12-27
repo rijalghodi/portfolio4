@@ -48,6 +48,20 @@ const PortableTextRenderer: React.FC<PortableTextRendererProps> = ({
           </figure>
         );
       },
+      // Made from Mermaid `code` blocks by `renderDiagramBlocks`. `filename` holds the caption.
+      diagram: ({ value }: any) => (
+        <figure className="mb-6 flex flex-col items-center">
+          <div
+            role="img"
+            aria-label={value.filename ?? "Architecture diagram"}
+            className="mb-2 flex w-full justify-center py-4 text-foreground [--mermaid-archEdgeArrowColor:var(--muted-foreground)] [--mermaid-archEdgeColor:var(--muted-foreground)] [--mermaid-fontFamily:var(--font-sans)] [--mermaid-archGroupBorderColor:var(--border)] [--mermaid-textColor:var(--foreground)]"
+            dangerouslySetInnerHTML={{ __html: value.svg }}
+          />
+          {value.filename && (
+            <figcaption className="text-sm sm:text-base">{value.filename}</figcaption>
+          )}
+        </figure>
+      ),
       code: ({ value }: any) => {
         return (
           <div className="relative border rounded-md overflow-clip mb-6">

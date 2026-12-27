@@ -8,7 +8,9 @@ import { ProjectPreviewCarousel } from "@/components/elements/project-preview-ca
 import { badgeVariants } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { IconGithub } from "@/components/ui/icon-github";
+import { parseOutline } from "@/components/ui/portable-text-renderer/outline";
 import { PortableTextRenderer } from "@/components/ui/portable-text-renderer/portable-text-renderer";
+import { TableOfContents } from "@/components/ui/portable-text-renderer/table-of-contents";
 import { Reveal } from "@/components/ui/reveal";
 import { Spotlight } from "@/components/ui/spotlight-new";
 import { BRAND, metadata as brandMetadata } from "@/lib/brand";
@@ -67,6 +69,7 @@ export default async function ProjectPage({ params }: ProjectProps) {
   }
 
   const content = await renderDiagramBlocks(project.content);
+  const hasOutline = (parseOutline(content)?.length ?? 0) > 1;
 
   return (
     <>
@@ -88,10 +91,10 @@ export default async function ProjectPage({ params }: ProjectProps) {
                 <Reveal as="h1" className="text-3xl sm:text-4xl font-medium leading-tight">
                   {project?.name}
                 </Reveal>
-                <Reveal as="p" delay={50} className="text-muted-foreground">
+                <Reveal as="p" delay={80} className="text-muted-foreground">
                   {project?.description}
                 </Reveal>
-                <Reveal delay={100} className="space-y-4">
+                <Reveal delay={160} className="space-y-4">
                   {project?.technologies && project?.technologies.length > 0 && (
                     <div className="flex gap-2 flex-wrap items-center">
                       {project?.technologies.map((tech) => (
@@ -118,7 +121,7 @@ export default async function ProjectPage({ params }: ProjectProps) {
                 </Reveal>
               </div>
               <Reveal
-                delay={150}
+                delay={240}
                 className="flex shrink-0 items-center justify-center gap-2 md:justify-end"
               >
                 {project?.demo_link && (
@@ -142,7 +145,7 @@ export default async function ProjectPage({ params }: ProjectProps) {
           </header>
           {/* Gallery */}
           {project?.previews && (
-            <Reveal delay={150} className="flex items-center w-full justify-center">
+            <Reveal delay={320} className="flex items-center w-full justify-center">
               <ProjectPreviewCarousel
                 previews={project.previews
                   .filter(({ image_url }) => image_url)
@@ -153,9 +156,25 @@ export default async function ProjectPage({ params }: ProjectProps) {
               />
             </Reveal>
           )}
-          <Reveal delay={200} className="article max-w-screen-md">
-            <PortableTextRenderer value={content} />
-          </Reveal>
+          <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-12">
+            <div className="article max-w-screen-md">
+              <PortableTextRenderer value={content} animated />
+            </div>
+            {hasOutline && (
+              <aside className="hidden lg:block">
+                <Reveal delay={160} className="sticky top-24">
+                  <nav aria-labelledby="toc-title">
+                    <p id="toc-title" className="mb-2 px-2 text-sm font-semibold">
+                      On this page
+                    </p>
+                    <div className="max-h-[calc(100vh-10rem)] overflow-y-auto">
+                      <TableOfContents content={content} />
+                    </div>
+                  </nav>
+                </Reveal>
+              </aside>
+            )}
+          </div>
         </article>
       </div>
     </>

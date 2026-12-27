@@ -43,7 +43,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="dark">
+    <html lang="en" data-theme="dark" data-scroll-behavior="smooth">
       <GoogleAnalytics gaId={env.NEXT_PUBLIC_GA_ID} />
       <body
         className={`${sansFont.className} ${sansFont.variable} ${monoFont.variable} antialiased dark`}

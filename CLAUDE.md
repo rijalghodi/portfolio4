@@ -236,11 +236,12 @@ rather than adding a wrapper element.
 
 `motion` renders the `initial` state into the SSR HTML as an inline style, so markup carries
 `transform:translateY(16px)` before hydration — that is expected, and is what makes server and
-client agree. `reveal()` deliberately doesn't animate opacity, so content is never hidden before it
-scrolls into view. The home page is the exception: `components/ui/reveal-sequence.tsx` fades and
-raises items one by one, only once they are on screen, and replays when they return. Keep the fade: a
-slide-only version was tried and looked like visible content jumping. A `<noscript>` override in the
-home page shows the items without JS. `contexts/motion-context.tsx` disables them for `prefers-reduced-motion`. Note `Timeline.Item` only destructures `{ children }`, so animation props
+client agree. `reveal()` fades and raises content once. The home page uses
+`components/ui/reveal-sequence.tsx` instead, which does the same one item at a time and replays when
+the items return. Keep the fade in both: a slide-only version was tried and looked like visible
+content jumping. A `<noscript>` override in the `(with-layout)` layout shows `data-reveal` items
+without JS. Long portable text passes `animated` to `PortableTextRenderer`, which reveals each block;
+don't wrap it in one `<Reveal>`. `contexts/motion-context.tsx` disables them for `prefers-reduced-motion`. Note `Timeline.Item` only destructures `{ children }`, so animation props
 passed to it are silently discarded.
 
 `next-sanity` is pinned to v11 because that is the lowest major supporting Next 16. v12+ exist but

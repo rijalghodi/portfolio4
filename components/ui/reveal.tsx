@@ -4,8 +4,8 @@ import { motion } from "motion/react";
 import type { ComponentPropsWithoutRef, ElementType, ReactNode } from "react";
 
 /**
- * Scroll-reveal replacement for the former AOS `fade-up` effect. It only slides: content is never
- * hidden, so it stays readable before hydration, without JS, and in full-page captures.
+ * Scroll-reveal replacement for the former AOS `fade-up` effect: content fades in while rising,
+ * once. `data-reveal` lets the layout's `<noscript>` rule show it when JavaScript is off.
  *
  * AOS was removed because it stamped `aos-init` / `aos-animate` onto server-rendered
  * nodes before React had hydrated them, which React 19 reports as a hydration mismatch
@@ -25,15 +25,16 @@ import type { ComponentPropsWithoutRef, ElementType, ReactNode } from "react";
  *     <Reveal as="h1" delay={50} className="x">
  */
 
-/** Matches the old AOS config: `duration: 300, once: true`. */
-const DURATION_S = 0.3;
+const DURATION_S = 0.6;
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function reveal(delayMs = 0) {
   return {
-    initial: { y: 16 },
-    whileInView: { y: 0 },
-    viewport: { once: true, margin: "-40px" },
-    transition: { duration: DURATION_S, delay: delayMs / 1000, ease: "easeOut" },
+    initial: { opacity: 0, y: 24 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, margin: "0px 0px -8% 0px" },
+    transition: { duration: DURATION_S, delay: delayMs / 1000, ease: EASE },
+    "data-reveal": "",
   } as const;
 }
 

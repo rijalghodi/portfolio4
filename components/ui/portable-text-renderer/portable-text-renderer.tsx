@@ -1,7 +1,8 @@
 "use client";
 
 import { defaultComponents, PortableText, PortableTextReactComponents } from "@portabletext/react";
-import React from "react";
+import { motion } from "motion/react";
+import React, { useMemo } from "react";
 import SyntaxHighlighter from "react-syntax-highlighter";
 import { atomOneLight } from "react-syntax-highlighter/dist/esm/styles/hljs";
 import { SanityImage } from "sanity-image";
@@ -11,27 +12,48 @@ import { env } from "@/lib/env";
 import rijalDark from "@/public/hljs/rijal-dark";
 
 import { CopyButton } from "../copy-button";
+import { reveal } from "../reveal";
 import { TableOfContents } from "./table-of-contents";
 
 interface PortableTextRendererProps {
   value: any;
   withTableOfContents?: boolean;
   tags?: string[];
+  /** Reveal each block as it scrolls into view. */
+  animated?: boolean;
 }
 
-const PortableTextRenderer: React.FC<PortableTextRendererProps> = ({
-  value,
-  withTableOfContents = false,
-  tags,
-}) => {
+/** Reads the theme itself, so switching theme doesn't rebuild (and re-reveal) the whole text. */
+function HighlightedCode({ language, code }: { language: string; code: string }) {
   const { theme } = useTheme();
 
-  const components: PortableTextReactComponents = {
+  return (
+    <SyntaxHighlighter
+      language={language}
+      style={theme === "dark" ? rijalDark : atomOneLight}
+      wrapLines
+      useInlineStyles
+      customStyle={{
+        padding: "1rem",
+        fontSize: "0.9rem",
+        maxHeight: 600,
+        overflow: "auto",
+      }}
+    >
+      {code}
+    </SyntaxHighlighter>
+  );
+}
+
+function createComponents(animated: boolean): PortableTextReactComponents {
+  const anim = animated ? reveal() : {};
+
+  return {
     ...defaultComponents,
     types: {
       image: ({ value }: { value: any }) => {
         return (
-          <figure className="mb-6 flex items-center flex-col">
+          <motion.figure {...anim} className="mb-6 flex items-center flex-col">
             <SanityImage
               id={value.asset._ref}
               projectId={env.NEXT_PUBLIC_SANITY_PROJECT_ID}
@@ -45,12 +67,12 @@ const PortableTextRenderer: React.FC<PortableTextRendererProps> = ({
               className="rounded-xl mb-2"
             />
             {value.alt && <figcaption className="text-sm sm:text-base">{value.alt}</figcaption>}
-          </figure>
+          </motion.figure>
         );
       },
       // Made from Mermaid `code` blocks by `renderDiagramBlocks`. `filename` holds the caption.
       diagram: ({ value }: any) => (
-        <figure className="mb-6 flex flex-col items-center">
+        <motion.figure {...anim} className="mb-6 flex flex-col items-center">
           <div
             role="img"
             aria-label={value.filename ?? "Architecture diagram"}
@@ -60,11 +82,11 @@ const PortableTextRenderer: React.FC<PortableTextRendererProps> = ({
           {value.filename && (
             <figcaption className="text-sm sm:text-base">{value.filename}</figcaption>
           )}
-        </figure>
+        </motion.figure>
       ),
       code: ({ value }: any) => {
         return (
-          <div className="relative border rounded-md overflow-clip mb-6">
+          <motion.div {...anim} className="relative border rounded-md overflow-clip mb-6">
             <div className="text-muted-foreground border-b text-xs font-semibold flex items-center justify-between px-5 py-1 bg-muted h-10 ">
               <div className="">{value.filename ?? value.language}</div>
               <div className="flex items-center gap-4">
@@ -76,21 +98,8 @@ const PortableTextRenderer: React.FC<PortableTextRendererProps> = ({
                 />
               </div>
             </div>
-            <SyntaxHighlighter
-              language={value.language}
-              style={theme === "dark" ? rijalDark : atomOneLight}
-              wrapLines
-              useInlineStyles
-              customStyle={{
-                padding: "1rem",
-                fontSize: "0.9rem",
-                maxHeight: 600,
-                overflow: "auto",
-              }}
-            >
-              {value.code}
-            </SyntaxHighlighter>
-          </div>
+            <HighlightedCode language={value.language} code={value.code} />
+          </motion.div>
         );
       },
     },
@@ -116,35 +125,58 @@ const PortableTextRenderer: React.FC<PortableTextRendererProps> = ({
       ),
     },
     block: {
-      normal: ({ children }) => <p className="mb-3 text-muted-foreground">{children}</p>,
-      h1: ({ children, value }) => (
-        <h1 className="text-4xl font-medium leading-snug mb-4 pt-8" id={value._key}>
+      normal: ({ children }) => (
+        <motion.p {...anim} className="mb-3 text-muted-foreground">
           {children}
+        </motion.p>
+      ),
+      // The heading itself stays still, so links to its id land in the right place.
+      h1: ({ children, value }) => (
+        <h1 className="scroll-mt-16 text-4xl font-medium leading-snug mb-4 pt-8" id={value._key}>
+          <motion.span {...anim} className="block">
+            {children}
+          </motion.span>
         </h1>
       ),
       h2: ({ children, value }) => (
-        <h2 className="text-3xl font-medium leading-snug mb-4 pt-6" id={value._key}>
-          {children}
+        <h2 className="scroll-mt-16 text-3xl font-medium leading-snug mb-4 pt-6" id={value._key}>
+          <motion.span {...anim} className="block">
+            {children}
+          </motion.span>
         </h2>
       ),
       h3: ({ children, value }) => (
-        <h3 className="text-2xl font-medium leading-snug mb-4 pt-4" id={value._key}>
-          {children}
+        <h3 className="scroll-mt-16 text-2xl font-medium leading-snug mb-4 pt-4" id={value._key}>
+          <motion.span {...anim} className="block">
+            {children}
+          </motion.span>
         </h3>
       ),
       h4: ({ children, value }) => (
-        <h4 className="text-xl font-medium mb-4 pt-4" id={value._key}>
-          {children}
+        <h4 className="scroll-mt-16 text-xl font-medium mb-4 pt-4" id={value._key}>
+          <motion.span {...anim} className="block">
+            {children}
+          </motion.span>
         </h4>
       ),
       h5: ({ children, value }) => (
-        <h5 className="text-lg font-medium tracking-tight uppercase mb-4 pt-2" id={value._key}>
-          {children}
+        <h5
+          className="scroll-mt-16 text-lg font-medium tracking-tight uppercase mb-4 pt-2"
+          id={value._key}
+        >
+          <motion.span {...anim} className="block">
+            {children}
+          </motion.span>
         </h5>
       ),
       h6: ({ children, value }) => (
-        <h6 className="text-base font-medium uppercase tracking-tight mb-4 pt-2" id={value._key}>
-          {children}
+        <h6
+          className="scroll-mt-16 text-base font-medium uppercase tracking-tight mb-4 pt-2"
+          id={value._key}
+        >
+          <motion.span {...anim} className="block">
+            {children}
+          </motion.span>
         </h6>
       ),
 
@@ -164,17 +196,27 @@ const PortableTextRenderer: React.FC<PortableTextRendererProps> = ({
     },
     listItem: {
       bullet: ({ children, value }) => (
-        <li id={value._key} className="mb-1 md:text-lg text-muted-foreground">
+        <motion.li {...anim} id={value._key} className="mb-1 md:text-lg text-muted-foreground">
           {children}
-        </li>
+        </motion.li>
       ),
       number: ({ children, value }) => (
-        <li id={value._key} className="mb-1 md:text-lg text-muted-foreground">
+        <motion.li {...anim} id={value._key} className="mb-1 md:text-lg text-muted-foreground">
           {children}
-        </li>
+        </motion.li>
       ),
     },
   };
+}
+
+const PortableTextRenderer: React.FC<PortableTextRendererProps> = ({
+  value,
+  withTableOfContents = false,
+  tags,
+  animated = false,
+}) => {
+  // Stable between renders: new component types would remount the text and replay its reveal.
+  const components = useMemo(() => createComponents(animated), [animated]);
 
   return (
     <div className="space-y-8">

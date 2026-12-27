@@ -21,7 +21,7 @@ import {
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/** `data-reveal` lets the home page show these items when JavaScript is off. */
+/** `data-reveal` lets the layout show these items when JavaScript is off. */
 export const sequenceItem = {
   variants: {
     // Resets happen off screen, so they are instant.

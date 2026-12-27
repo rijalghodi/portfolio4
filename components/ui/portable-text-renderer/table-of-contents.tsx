@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -30,15 +30,6 @@ const flattenHeadings = (headings: Heading[]): string[] => {
 };
 
 const HeadingsList = ({ outline, activeId }: { outline: Heading[]; activeId: string | null }) => {
-  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, key: string) => {
-    e.preventDefault();
-    const element = document.getElementById(key);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth", block: "start" });
-      window.history.pushState(null, "", `#${key}`);
-    }
-  };
-
   return (
     <ol className="flex flex-col gap-0">
       {outline.map(({ _key, children, subheadings }) => (
@@ -49,7 +40,7 @@ const HeadingsList = ({ outline, activeId }: { outline: Heading[]; activeId: str
               activeId === _key ? "bg-muted text-primary font-medium" : "text-muted-foreground",
             )}
             href={`#${_key}`}
-            onClick={(e) => handleClick(e, _key)}
+            aria-current={activeId === _key ? "location" : undefined}
           >
             {getChildrenText(children)}
           </Link>
@@ -64,35 +55,33 @@ const HeadingsList = ({ outline, activeId }: { outline: Heading[]; activeId: str
   );
 };
 
+/** A heading counts as current once it is this close to the top of the screen. */
+const ACTIVE_LINE_PX = 140;
+
 export const TableOfContents = ({ content }: { content: any }) => {
-  const outline = parseOutline(content);
+  const outline = useMemo<Heading[]>(() => parseOutline(content), [content]);
   const [activeId, setActiveId] = useState<string | null>(null);
 
   useEffect(() => {
-    const headingIds = flattenHeadings(outline);
-    const headingElements = headingIds
+    const headings = flattenHeadings(outline)
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
 
-    if (headingElements.length === 0) return;
-
-    const observerOptions = {
-      rootMargin: "-80px 0px -80% 0px",
-      threshold: 0,
+    const update = () => {
+      const passed = headings.filter((el) => el.getBoundingClientRect().top <= ACTIVE_LINE_PX);
+      // The last sections can be too short to ever reach the line, so the page end counts too.
+      const { scrollHeight, clientHeight, scrollTop } = document.documentElement;
+      const atEnd = scrollTop > 0 && scrollHeight - clientHeight - scrollTop < 2;
+      const current = atEnd ? headings.at(-1) : (passed.at(-1) ?? headings[0]);
+      setActiveId(current?.id ?? null);
     };
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveId(entry.target.id);
-        }
-      });
-    }, observerOptions);
-
-    headingElements.forEach((element) => observer.observe(element));
-
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
     return () => {
-      headingElements.forEach((element) => observer.unobserve(element));
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
     };
   }, [outline]);
 

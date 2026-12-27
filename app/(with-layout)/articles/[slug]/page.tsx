@@ -98,18 +98,14 @@ export default async function ArticlePage({ params }: ArticleProps) {
               </figure>
             )}
           </header>
-          <Reveal
-            delay={100}
-            //
-            //
-            className="flex flex-col gap-9"
-          >
+          <div className="flex flex-col gap-9">
             <PortableTextRenderer
               value={article?.content}
               withTableOfContents={article.toc}
               tags={article?.tags}
+              animated
             />
-          </Reveal>
+          </div>
 
           {/* <div className="mb-8 rounded-2xl border bg-muted/30 fixed left-4 top-1/2 -translate-y-1/2">
             <div className="px-4 pb-2 pt-4">

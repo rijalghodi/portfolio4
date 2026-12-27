@@ -215,6 +215,13 @@
     position: relative; /* Motion's useScroll measures offsets against <html> */
   }
 
+  /* `data-scroll-behavior` on <html> makes Next.js skip this when changing pages. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
     @apply bg-background text-foreground font-mono text-base tracking-normal leading-normal;
   }

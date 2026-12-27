@@ -17,9 +17,6 @@ export default async function Home() {
 
   return (
     <>
-      <noscript>
-        <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
-      </noscript>
       <div className="relative">
         <div className="pointer-events-none absolute inset-0 z-0">
           <Spotlight />

@@ -86,7 +86,7 @@ export function ProjectCard({
               className="object-cover object-top"
             />
             {/* Tints the image with the page background, so it darkens or lightens with the theme. */}
-            <div className="absolute inset-0 bg-background opacity-50 transition-opacity duration-500 ease-out group-hover:opacity-10 group-focus-visible:opacity-10" />
+            <div className="absolute inset-0 bg-background opacity-20 transition-opacity duration-500 ease-out group-hover:opacity-10 group-focus-visible:opacity-10" />
           </div>
         )}
       </div>

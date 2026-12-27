@@ -1,6 +1,6 @@
 "use client";
 
-import { Download } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -9,11 +9,10 @@ const aboutImage = "/images/about.webp";
 import { motion } from "motion/react";
 
 import { Sequence, sequenceItem } from "@/components/ui/reveal-sequence";
+import { cn } from "@/lib/utils";
 
 import { Button } from "../ui/button";
 import { StarHeading } from "./star-heading";
-
-const MotionImage = motion.create(Image);
 
 const DEFAULT_ABOUT_SHORT = [
   "I build modern web applications using Next.js and React, with strong backend experience delivering production-ready systems.",
@@ -46,43 +45,44 @@ export function AboutSection({ cvUrl, aboutShort }: AboutSectionProps) {
             <StarHeading title="About me" className="mb-8" />
           </motion.div>
         </Sequence>
-        <Sequence className="flex gap-8 flex-col md:gap-16 md:flex-row">
-          <div className="flex flex-col gap-8">
-            <motion.p {...sequenceItem} className="text-4xl">
+        <Sequence className="grid gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-12 lg:gap-16">
+          <motion.div {...sequenceItem} className="relative w-full max-w-sm self-start">
+            <Image
+              src={aboutImage}
+              alt="Portrait of Rijal Ghodi"
+              width={1079}
+              height={1409}
+              sizes="(min-width: 768px) 40vw, 384px"
+              className="aspect-[4/5] w-full rounded-3xl object-cover object-[50%_65%]"
+            />
+            {cvUrl && (
+              // A notch in the page color, cut from the photo's corner. The two pseudo-elements
+              // round the inside corners where the notch meets the photo's edges.
+              <div className="absolute -right-px -bottom-px rounded-tl-3xl bg-background pt-3 pr-px pb-px pl-3 before:absolute before:right-0 before:bottom-full before:size-6 before:rounded-br-3xl before:shadow-[0.375rem_0.375rem_0_0.375rem_var(--background)] before:[clip-path:inset(0)] after:absolute after:right-full after:bottom-0 after:size-6 after:rounded-br-3xl after:shadow-[0.375rem_0.375rem_0_0.375rem_var(--background)] after:[clip-path:inset(0)]">
+                <Button asChild radius="full" size="lg">
+                  <Link href="/resume" target="_blank" prefetch={false}>
+                    <ArrowUpRight />
+                    View Résumé
+                  </Link>
+                </Button>
+              </div>
+            )}
+          </motion.div>
+          <div className="space-y-6">
+            <motion.p
+              {...sequenceItem}
+              className="text-4xl font-medium tracking-tight text-balance lg:text-5xl"
+            >
               Hi, I&apos;m Rijal Ghodi
             </motion.p>
-            <div className="flex items-start gap-4">
-              <MotionImage
-                src={aboutImage}
-                alt="About me"
-                width={100}
-                height={100}
-                className="rounded-full overflow-hidden object-cover"
-                {...sequenceItem}
-              />
-
-              {cvUrl && (
-                <motion.div {...sequenceItem}>
-                  <Button asChild radius="full">
-                    <Link
-                      href={`${cvUrl}?dl=Rijal_Ghodi_Resume.pdf`}
-                      download="Rijal_Ghodi_Resume.pdf"
-                      title="Download Resume"
-                    >
-                      <Download />
-                      Download Resume
-                    </Link>
-                  </Button>
-                </motion.div>
-              )}
-            </div>
-          </div>
-          <div className="flex-1 space-y-4 text-base sm:text-xl text-muted-foreground dark:text-foreground leading-loose">
             {paragraphs.map((paragraph, i) => (
               <motion.p
                 key={paragraph}
                 {...sequenceItem}
-                className={i === 0 ? "whitespace-pre-line" : "leading-relaxed whitespace-pre-line"}
+                className={cn(
+                  "leading-relaxed text-pretty whitespace-pre-line",
+                  i === 0 ? "text-lg sm:text-xl" : "text-base text-muted-foreground sm:text-lg",
+                )}
               >
                 {paragraph}
               </motion.p>

@@ -226,8 +226,8 @@ The module exports two things, and which one you use depends on the component yo
   import `motion` into a server component; it will force `"use client"` and break async data
   fetching in the page.
 
-For a non-native host, wrap it with `motion.create` (see `MotionCard` in `experience-card.tsx` and
-`MotionImage` in `about-section.tsx`) rather than adding a wrapper element.
+For a non-native host, wrap it with `motion.create` (see `MotionCard` in `experience-card.tsx`)
+rather than adding a wrapper element.
 
 `motion` renders the `initial` state into the SSR HTML as an inline style, so markup carries
 `transform:translateY(16px)` before hydration — that is expected, and is what makes server and

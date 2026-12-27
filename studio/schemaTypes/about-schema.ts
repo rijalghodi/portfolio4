@@ -67,6 +67,59 @@ export const about: SchemaTypeDefinition = {
         }),
     },
     {
+      name: "capabilities",
+      title: "What I do best",
+      type: "array",
+      description:
+        "Shown on the home page in this order; drag to reorder. The section is hidden when empty.",
+      validation: (Rule) => Rule.max(5),
+      of: [
+        {
+          name: "capability",
+          title: "Capability",
+          type: "object",
+          fields: [
+            {
+              name: "title",
+              title: "Title",
+              type: "string",
+              description: 'The kind of problem you solve, e.g. "Event-driven backends".',
+              validation: (Rule) => Rule.required(),
+            },
+            {
+              name: "proof",
+              title: "Proof",
+              type: "text",
+              rows: 3,
+              description: "One or two sentences: what you did and the result.",
+              validation: (Rule) => Rule.required(),
+            },
+            {
+              name: "tools",
+              title: "Tools",
+              type: "array",
+              of: [{ type: "string" }],
+              options: { layout: "tags" },
+            },
+            {
+              name: "context",
+              title: "Where",
+              type: "string",
+              description: "Company name. Not shown when a project is linked.",
+            },
+            {
+              name: "project",
+              title: "Project",
+              type: "reference",
+              to: [{ type: "project" }],
+              description: "Optional. Links to its case study.",
+            },
+          ],
+          preview: { select: { title: "title", subtitle: "proof" } },
+        },
+      ],
+    },
+    {
       name: "cv",
       title: "CV",
       type: "file",

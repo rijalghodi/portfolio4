@@ -85,10 +85,10 @@ export function ExperienceTimeline({
                       {ex.company}
                     </p>
                   )}
-                  {ex.location && (
+                  {(ex.location || ex.category) && (
                     <p className="text-sm flex items-center gap-2">
                       <MapPin className="w-4 h-4" />
-                      {ex.location}
+                      {[ex.location, ex.category].filter(Boolean).join(" · ")}
                     </p>
                   )}
                 </motion.div>

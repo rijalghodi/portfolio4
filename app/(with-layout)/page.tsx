@@ -1,9 +1,9 @@
 import { AboutSection } from "@/components/sections/about-section";
+import { CapabilitySection } from "@/components/sections/capability-section";
 import { ExperienceSection } from "@/components/sections/experience-section";
 import { HeroSection } from "@/components/sections/hero-section";
 import { ProjectSection } from "@/components/sections/project-section";
 import { StatsSection } from "@/components/sections/stats-section";
-import { TechSection } from "@/components/sections/tech-section";
 import { Spotlight } from "@/components/ui/spotlight-new";
 import { getExpereinces, getLatestPinnedAbout, getProjects } from "@/lib/sanity/sanity-utils";
 import { IProject } from "@/types/project";
@@ -13,7 +13,7 @@ import { IProject } from "@/types/project";
 export default async function Home() {
   const projects: IProject[] = await getProjects(0, 4);
   const about = await getLatestPinnedAbout();
-  const experiences = await getExpereinces(1, 4);
+  const experiences = await getExpereinces(1, 5);
 
   return (
     <>
@@ -59,7 +59,15 @@ export default async function Home() {
             stillWorking: ex.still_working,
           }))}
         />
-        <TechSection />
+        <CapabilitySection
+          capabilities={(about?.capabilities ?? []).map((capability) => ({
+            title: capability.title,
+            proof: capability.proof,
+            tools: capability.tools ?? undefined,
+            context: capability.context ?? undefined,
+            project: capability.project?.slug ? capability.project : undefined,
+          }))}
+        />
         <AboutSection cvUrl={about?.cv?.url} aboutShort={about?.about_short} />
       </div>
     </>

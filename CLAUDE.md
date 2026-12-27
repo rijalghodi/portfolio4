@@ -143,7 +143,7 @@ All pages live in the `(with-layout)` route group, which supplies `Header` / `Fo
 - `components/elements/` — composed, app-specific pieces (header, footer, cards, contact form).
 - `components/sections/` — full homepage sections, each taking already-mapped camelCase props.
 
-`data/` holds hardcoded content that is deliberately _not_ in Sanity: nav menu, tech stack, contact email, experience fallbacks.
+`data/` holds hardcoded content that is deliberately _not_ in Sanity: nav menu, contact email, experience fallbacks.
 
 ### Styling
 

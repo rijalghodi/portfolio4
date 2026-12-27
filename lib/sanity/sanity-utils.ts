@@ -144,6 +144,13 @@ export const getLatestPinnedAbout = async (): Promise<IAbout> => {
       "hero_description": heroDescription,
       "about_short": aboutShort,
       stats,
+      capabilities[] {
+        title,
+        proof,
+        tools,
+        context,
+        "project": project->{ name, "slug": slug.current }
+      },
       "cv": {
         "url": cv.asset->url,
         "size": cv.asset->size,

@@ -46,18 +46,12 @@ export function ProjectCard({
       <div className="flex h-full flex-col-reverse justify-end @2xl:flex-row @2xl:justify-between">
         <div className="flex min-w-0 flex-1 flex-col justify-between gap-8 p-6 @2xl:p-8">
           <div className="space-y-2">
-            <div className="flex items-center gap-2">
-              <AccessibleDiv
-                tag={titleTag}
-                className="text-2xl font-medium tracking-tight text-foreground @2xl:text-3xl"
-              >
-                {name}
-              </AccessibleDiv>
-              {slug && (
-                // Slides in from the left on hover or focus. Always visible on touch screens, which can't hover.
-                <ArrowRight className="size-6 shrink-0 text-primary transition duration-300 ease-out [@media(hover:hover)]:[.group:not(:hover,:focus-visible)_&]:-translate-x-3 [@media(hover:hover)]:[.group:not(:hover,:focus-visible)_&]:opacity-0" />
-              )}
-            </div>
+            <AccessibleDiv
+              tag={titleTag}
+              className="text-2xl font-medium tracking-tight text-foreground @2xl:text-3xl"
+            >
+              {name}
+            </AccessibleDiv>
             {description && (
               <p className="text-base text-pretty text-muted-foreground">{description}</p>
             )}
@@ -70,6 +64,13 @@ export function ProjectCard({
                   .slice(0, 4)
                   .map((tech) => tech.name)
                   .join(", ")}
+              </p>
+            )}
+            {slug && (
+              // Not a link itself: the whole card already is one.
+              <p className="flex items-center gap-1.5 pt-3 text-base font-medium text-primary">
+                View case study
+                <ArrowRight className="size-4 shrink-0 transition-transform duration-300 ease-out group-hover:translate-x-1 group-focus-visible:translate-x-1" />
               </p>
             )}
           </div>

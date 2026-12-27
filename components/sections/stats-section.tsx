@@ -44,7 +44,7 @@ export function StatsSection({ stats }: { stats?: string[] }) {
         as="ul"
         staggerMs={120}
         delayMs={200}
-        className="grid grid-cols-1 lg:grid-cols-3 gap-6 gap-y-8 max-w-screen-lg w-full mx-auto"
+        className="grid grid-cols-1 lg:grid-cols-4 gap-6 gap-y-8 max-w-screen-lg w-full mx-auto"
       >
         {items.map((stat, i) => (
           <motion.li
@@ -62,9 +62,9 @@ export function StatsSection({ stats }: { stats?: string[] }) {
 
 export function StatsCard({ label, number }: Stat) {
   return (
-    <div className="flex justify-center items-center gap-4 max-w-[250px]">
-      <span className="text-5xl font-medium">{number}</span>
-      <span className="text-lg">{label}</span>
+    <div className="space-y-2 max-w-[250px]">
+      <p className="text-5xl font-medium">{number}</p>
+      <p className="text-lg">{label}</p>
     </div>
   );
 }

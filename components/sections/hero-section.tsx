@@ -12,9 +12,9 @@ import { useContactMe } from "../elements/contact-form-context";
 import { SocialLinks } from "../elements/social-links";
 import { Button } from "../ui/button";
 
-const DEFAULT_TITLE = "Full-stack Developer";
+const DEFAULT_TITLE = "Software Engineer";
 const DEFAULT_DESCRIPTION =
-  "4+ years of experience building modern React applications with strong backend foundations.";
+  "Software engineer with 4+ years of experience building scalable backend services, modern web applications, and AI-powered products using Go and TypeScript.";
 
 type HeroSectionProps = {
   title?: string;
@@ -25,8 +25,8 @@ type HeroSectionProps = {
 /**
  * The hero sets the last word of the title apart: on large screens it moves to
  * its own right-aligned line below the Explore Projects button, and on small screens it
- * stays inline in the h1. Splitting on the final space reproduces the original
- * "Full-stack" / "Developer" layout for any title without needing a delimiter.
+ * stays inline in the h1. The h1 always holds the full title for screen readers and search
+ * engines, so the large-screen copy is decorative and hidden from them.
  */
 function splitTitle(title: string) {
   const words = title.trim().split(/\s+/);
@@ -48,8 +48,18 @@ export function HeroSection({ title, description, hasResume }: HeroSectionProps)
           <div className="flex flex-col gap-5">
             <div className="flex gap-8 flex-col lg:flex-row lg:items-end lg:gap-10">
               <div {...enter(0, inView)}>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <p className="text-lg text-muted-foreground sm:text-xl">Rijal Ghodi</p>
+                  <p className="flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
+                    <span aria-hidden="true" className="relative flex size-2">
+                      <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-75 motion-reduce:animate-none" />
+                      <span className="relative inline-flex size-2 rounded-full bg-primary" />
+                    </span>
+                    Open to remote work
+                  </p>
+                </div>
                 <h1 className="font-mono mt-4 md:mt-2 text-5xl sm:text-6xl sm:text-start lg:text-8xl font-medium tracking-tight !leading-snug">
-                  {lead} {tail && <span className="inline lg:hidden">{tail}</span>}
+                  {lead} {tail && <span className="lg:sr-only">{tail}</span>}
                 </h1>
               </div>
               <div {...enter(300, inView)}>
@@ -79,7 +89,10 @@ export function HeroSection({ title, description, hasResume }: HeroSectionProps)
               </div>
               {tail && (
                 <div {...enter(100, inView)}>
-                  <span className="font-mono mt-4 md:mt-2 hidden lg:block text-4xl sm:text-6xl lg:text-8xl md:font-medium tracking-tight text-end">
+                  <span
+                    aria-hidden="true"
+                    className="font-mono mt-4 md:mt-2 hidden lg:block text-4xl sm:text-6xl lg:text-8xl md:font-medium tracking-tight text-end"
+                  >
                     {tail}
                   </span>
                 </div>

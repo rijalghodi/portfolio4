@@ -15,8 +15,8 @@ import { Button } from "../ui/button";
 import { StarHeading } from "./star-heading";
 
 const DEFAULT_ABOUT_SHORT = [
-  "I build modern web applications using Next.js and React, with strong backend experience delivering production-ready systems.",
-  "I work with PERN and MERN stacks and also build backend services using Go, focusing on performance, scalability, and clean architecture to support real user and business needs.",
+  "I build backend services, web applications, and AI-powered products with Go and TypeScript.",
+  "I studied Mechanical Engineering at Universitas Indonesia, taught myself to program in 2022, and have worked as a software engineer since.",
 ];
 
 type AboutSectionProps = {
@@ -68,7 +68,8 @@ export function AboutSection({ cvUrl, aboutShort }: AboutSectionProps) {
               </div>
             )}
           </motion.div>
-          <div className="space-y-6">
+          {/* Its own sequence: on phones the text sits below the photo and must wait to be seen. */}
+          <Sequence delayMs={90} className="space-y-6">
             <motion.p
               {...sequenceItem}
               className="text-4xl font-medium tracking-tight text-balance lg:text-5xl"
@@ -87,7 +88,7 @@ export function AboutSection({ cvUrl, aboutShort }: AboutSectionProps) {
                 {paragraph}
               </motion.p>
             ))}
-          </div>
+          </Sequence>
         </Sequence>
       </div>
     </section>

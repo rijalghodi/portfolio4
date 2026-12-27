@@ -36,6 +36,7 @@ export function ProjectPreviewCarousel({ previews }: Props) {
                   alt={preview.imageAlt ?? `Preview${index}${1}`}
                   fill
                   className="object-cover object-top"
+                  loading="eager"
                 />
               </CardContent>
             </Card>

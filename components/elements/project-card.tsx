@@ -84,6 +84,7 @@ export function ProjectCard({
               fill
               sizes="(min-width: 1024px) 594px, 100vw"
               className="object-cover object-top"
+              loading="eager"
             />
             {/* Tints the image with the page background, so it darkens or lightens with the theme. */}
             <div className="absolute inset-0 bg-background opacity-20 transition-opacity duration-500 ease-out group-hover:opacity-10 group-focus-visible:opacity-10" />

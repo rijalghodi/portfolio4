@@ -11,6 +11,9 @@ const nextConfig = {
     },
   },
   images: {
+    // On NAT64 networks (common on mobile hotspots) DNS returns 64:ff9b::/96 addresses for public
+    // hosts, which Next rejects as private. Development only: this check is SSRF protection.
+    dangerouslyAllowLocalIP: process.env.NODE_ENV === "development",
     remotePatterns: [
       {
         hostname: "dev.to",

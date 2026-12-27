@@ -211,6 +211,10 @@
     font-feature-settings: "liga" 0; /* Disable ligatures */
   }
 
+  html {
+    position: relative; /* Motion's useScroll measures offsets against <html> */
+  }
+
   body {
     @apply bg-background text-foreground font-mono text-base tracking-normal leading-normal;
   }

@@ -78,7 +78,7 @@ export function ProjectCard({
 
         {previewImageUrl && (
           // The mask fades the edge next to the text into the card: left when wide, bottom when narrow.
-          <div className="relative aspect-[1200/630] w-full shrink-0 [mask-image:linear-gradient(to_top,transparent,black_40%)] @2xl:w-[58%] @2xl:[mask-image:linear-gradient(to_right,transparent,black_50%)]">
+          <div className="relative aspect-[1200/630] w-full shrink-0 [mask-image:linear-gradient(to_top,transparent,black_40%)] @2xl:w-[58%] @2xl:[mask-image:linear-gradient(to_right,transparent,black_20%)]">
             <Image
               src={previewImageUrl}
               alt={previewImageAlt ?? `${name} preview`}
@@ -87,8 +87,8 @@ export function ProjectCard({
               className="object-cover object-top"
               loading="eager"
             />
-            {/* Tints the image with the page background, so it darkens or lightens with the theme. */}
-            <div className="absolute inset-0 bg-background opacity-20 transition-opacity duration-500 ease-out group-hover:opacity-10 group-focus-visible:opacity-10" />
+            {/* Narrow cards only: tints the image with the page background, so it follows the theme. */}
+            <div className="absolute inset-0 bg-background opacity-20 @2xl:hidden transition-opacity duration-500 ease-out group-hover:opacity-10 group-focus-visible:opacity-10" />
           </div>
         )}
       </div>

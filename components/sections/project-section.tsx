@@ -15,7 +15,7 @@ export function ProjectSection({ projects }: { projects: ProjectGlimps[] }) {
           <motion.div {...sequenceItem}>
             <StarHeading
               title="Featured Projects"
-              description="Products I designed, built, and run myself."
+              description="Selected products and systems I've built."
             />
           </motion.div>
         </Sequence>

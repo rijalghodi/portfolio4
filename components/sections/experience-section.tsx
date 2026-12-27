@@ -34,7 +34,7 @@ export function ExperienceSection({ experiences, maxAchievements }: Props) {
           <Sequence>
             <motion.div {...sequenceItem}>
               <StarHeading
-                title="My Work Experience"
+                title="Work Experience"
                 description="Experiences that I've had throughout my career."
               />
             </motion.div>

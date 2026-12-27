@@ -49,7 +49,7 @@ export default async function About() {
             delay={150}
             className="text-[1.75rem] font-medium leading-snug mb-6 mt-10"
           >
-            My Work Experience
+            Work Experience
           </Reveal>
           <Reveal delay={200}>
             <ExperienceTimeline

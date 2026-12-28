@@ -253,3 +253,22 @@
     background-color: var(--border);
   }
 }
+
+/*
+ * Fades an element in from one edge along an ease-in-out curve, so the fade has no visible start or
+ * end line. Needs `--fade-to` (e.g. `to right`) and `--fade-size` (how far the fade reaches).
+ */
+@utility mask-fade-ease {
+  mask-image: linear-gradient(
+    var(--fade-to),
+    transparent 0%,
+    rgb(0 0 0 / 0.043) calc(var(--fade-size) * 0.125),
+    rgb(0 0 0 / 0.156) calc(var(--fade-size) * 0.25),
+    rgb(0 0 0 / 0.316) calc(var(--fade-size) * 0.375),
+    rgb(0 0 0 / 0.5) calc(var(--fade-size) * 0.5),
+    rgb(0 0 0 / 0.684) calc(var(--fade-size) * 0.625),
+    rgb(0 0 0 / 0.844) calc(var(--fade-size) * 0.75),
+    rgb(0 0 0 / 0.957) calc(var(--fade-size) * 0.875),
+    black var(--fade-size)
+  );
+}

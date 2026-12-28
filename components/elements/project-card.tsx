@@ -78,7 +78,7 @@ export function ProjectCard({
 
         {previewImageUrl && (
           // The mask fades the edge next to the text into the card: left when wide, bottom when narrow.
-          <div className="relative aspect-[1200/630] w-full shrink-0 [mask-image:linear-gradient(to_top,transparent,black_40%)] @2xl:w-[58%] @2xl:[mask-image:linear-gradient(to_right,transparent_0%,black_30%)]">
+          <div className="relative aspect-[1200/630] w-full shrink-0 mask-fade-ease [--fade-size:40%] [--fade-to:to_top] @2xl:w-[58%] @2xl:[--fade-size:30%] @2xl:[--fade-to:to_right]">
             <Image
               src={previewImageUrl}
               alt={previewImageAlt ?? `${name} preview`}

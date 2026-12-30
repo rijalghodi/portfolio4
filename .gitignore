@@ -46,3 +46,9 @@ dist/
 # sanity studio build output
 studio/dist
 .sanity
+
+.vscode/*
+!.vscode/settings.json
+
+.zed/*
+!.zed/settings.json

@@ -1,0 +1,12 @@
+{
+  "format_on_save": "on",
+  "prettier": {
+    "allowed": false
+  },
+  "formatter": {
+    "external": {
+      "command": "oxfmt",
+      "arguments": ["--stdin-filepath", "{buffer_path}"]
+    }
+  }
+}

@@ -42,7 +42,7 @@ export function HeroSection({ title, description, hasResume }: HeroSectionProps)
   const { lead, tail } = splitTitle(title?.trim() || DEFAULT_TITLE);
 
   return (
-    <section ref={ref} id="intro" className="relative pt-20 pb-24 sm:py-24 flex items-center">
+    <section ref={ref} id="intro" className="relative pt-4 pb-8 md:py-24 flex items-center">
       <div className="relative max-w-screen-lg w-full mx-auto">
         <div className="w-full">
           <div className="flex flex-col gap-5">

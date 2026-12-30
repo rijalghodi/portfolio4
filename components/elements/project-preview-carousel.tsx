@@ -1,6 +1,5 @@
 "use client";
 
-import Autoplay from "embla-carousel-autoplay";
 import Image from "next/image";
 
 import { Card, CardContent } from "@/components/ui/card";
@@ -18,14 +17,7 @@ type Props = {
 
 export function ProjectPreviewCarousel({ previews }: Props) {
   return (
-    <Carousel
-      className="w-full shadow-lg rounded-lg"
-      plugins={[
-        Autoplay({
-          delay: 10000,
-        }),
-      ]}
-    >
+    <Carousel className="w-full shadow-lg rounded-lg">
       <CarouselContent>
         {previews.map((preview, index) => (
           <CarouselItem key={index}>
